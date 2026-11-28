@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { MyComposition } from "./Composition";
 import { V1, V1_DURATION } from "./v1/V1";
 import { V2, V2_DURATION } from "./v2/V2";
+import { V3, V3_DURATION } from "./v3/V3";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -9,6 +10,7 @@ export const RemotionRoot: React.FC = () => {
       <MyComposition />
       <Composition id="V1-YourDot" component={V1} durationInFrames={Math.round(V1_DURATION * 30)} fps={30} width={1080} height={1920} />
       <Composition id="V2-GetThe60" component={V2} durationInFrames={Math.round(V2_DURATION * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="V3-OnRepeat" component={V3} durationInFrames={Math.round(V3_DURATION * 30)} fps={30} width={1080} height={1920} />
     </>
   );
 };

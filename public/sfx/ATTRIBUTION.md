@@ -24,3 +24,9 @@ All files from Mixkit (Mixkit Sound Effects Free License — free for commercial
 | `liquid-bubble.mp3` | Liquid bubble | https://assets.mixkit.co/active_storage/sfx/3000/3000-preview.mp3 |
 | `impact-deep-whoosh.mp3` | Cinematic whoosh deep impact | https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3 |
 | `light-sweep-magic.mp3` | Magical light sweep | https://assets.mixkit.co/active_storage/sfx/2586/2586-preview.mp3 |
+| `vinyl-needle-drop.mp3` | Record player needle drop on vinyl | https://assets.mixkit.co/active_storage/sfx/701/701-preview.mp3 |
+| `vinyl-scratch.mp3` | Record player vinyl scratch | https://assets.mixkit.co/active_storage/sfx/702/702-preview.mp3 |
+| `vinyl-scratch-fast.mp3` | Vinyl forward and back fast scratch | https://assets.mixkit.co/active_storage/sfx/703/703-preview.mp3 |
+| `vinyl-stop.mp3` | Vinyl stop fast scratch | https://assets.mixkit.co/active_storage/sfx/704/704-preview.mp3 |
+| `vinyl-scratch-back.mp3` | Vinyl forward and back scratch | https://assets.mixkit.co/active_storage/sfx/705/705-preview.mp3 |
+| `vinyl-scratch-small.mp3` | Vinyl record small scratch | https://assets.mixkit.co/active_storage/sfx/710/710-preview.mp3 |
