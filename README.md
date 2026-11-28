@@ -6,3 +6,5 @@ Download: open a file and click **Download raw file**.
 - V2-GetThe60.mp4: "Get the 60" (54 s, 1080x1920)
 
 Music: Mixkit Stock Music Free License (Staring at the Night Sky; Finding Myself).
+
+- **V3-OnRepeat.mp4** (46.5 s): A.K.M. Tajammur Rahman's OPLA 2026 "Beyond the Grades" entry. Download: https://github.com/arbidclaude/my-remotion-videos/raw/videos/V3-OnRepeat.mp4
