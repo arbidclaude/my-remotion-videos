@@ -234,11 +234,6 @@ const LabelArt: React.FC<{ label: Label }> = ({ label }) => (
         <path d={ICON[label.icon]} />
       </svg>
     )}
-    {label.text && (
-      <text textAnchor="middle" y={24} fontFamily="Inter" fontWeight={800} fontSize={66} letterSpacing={-2} fill={label.fg}>
-        {label.text}
-      </text>
-    )}
     <circle r={7} fill="#0B0B0D" />
   </g>
 );
@@ -283,6 +278,11 @@ const Turntable: React.FC<{ t: number }> = ({ t }) => {
             <g transform={`rotate(${a})`}>
               <LabelArt label={label} />
             </g>
+            {label.text && (
+              <text textAnchor="middle" y={23} fontFamily="Inter" fontWeight={800} fontSize={64} letterSpacing={-2} fill={label.fg}>
+                {label.text}
+              </text>
+            )}
           </g>
           <circle r={R - 1.5} fill="none" stroke="#34343A" strokeWidth={3} />
         </svg>
@@ -337,9 +337,9 @@ const NowPlaying: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: "absolute", left: 110, top: 232, width: 860, opacity: op, color: col }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-        <span style={{ fontFamily: MONO, fontSize: 22, letterSpacing: 4, opacity: 0.62 }}>{paused ? "PAUSED" : "NOW PLAYING"}</span>
-        <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: "-0.01em" }}>{trackName(t)}</span>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 22, letterSpacing: 2, opacity: 0.62 }}>
+        <span style={{ fontFamily: MONO, fontSize: 25, letterSpacing: 4, opacity: 0.62 }}>{paused ? "PAUSED" : "NOW PLAYING"}</span>
+        <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 37, letterSpacing: "-0.01em" }}>{trackName(t)}</span>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 25, letterSpacing: 2, opacity: 0.62 }}>
           0:{String(sec).padStart(2, "0")}
         </span>
       </div>
@@ -448,7 +448,7 @@ const Hijacks: React.FC<{ t: number }> = ({ t }) => {
                 filter: cap < 0.95 ? `blur(${(1 - cap) * 6}px)` : undefined,
                 fontFamily: SERIF,
                 fontStyle: "italic",
-                fontSize: 76,
+                fontSize: 84,
                 color: INK,
                 letterSpacing: "-0.01em",
               }}
@@ -693,7 +693,7 @@ const V3Scene: React.FC = () => {
         <NowPlaying t={t} />
         <SoundTag t={t} />
         {/* side A: the hook */}
-        <Kinetic t={t} text="My brain|never played|~one~ ~song~ at a time." inAt={0.75} outAt={4.25} accent="#FFFFFF" y={TY} size={88} />
+        <Kinetic t={t} text="My brain|never played|~one~ ~song~ at a time." inAt={0.75} outAt={3.95} accent="#FFFFFF" y={TY} size={88} />
         <Kinetic t={t} text="Every time I hit play|on ~study…~" inAt={4.55} outAt={6.02} accent="#FFFFFF" y={TY} size={80} />
         <Hijacks t={t} />
         <Kinetic t={t} text="My focus?" inAt={14.0} outAt={15.95} accent="#FFFFFF" y={TY - 52} size={92} />
@@ -701,7 +701,7 @@ const V3Scene: React.FC = () => {
         {/* the sick part */}
         <Kinetic t={t} text="Then I got|~really~ sick." inAt={16.85} outAt={19.5} accent={SICK} color={CREAM} y={960} size={100} weight={800} />
         <Kinetic t={t} text="Filled with|~headaches.~" inAt={19.75} outAt={22.3} accent={SICK} color={CREAM} y={960} size={96} weight={800} mode="focus" />
-        <Kinetic t={t} text="But…" inAt={22.75} outAt={24.3} accent={SICK} color={CREAM} y={960} size={170} weight={800} />
+        <Kinetic t={t} text="But…" inAt={22.75} outAt={24.0} accent={SICK} color={CREAM} y={960} size={170} weight={800} />
         {/* the comeback */}
         <Kinetic t={t} text="I still studied" inAt={25.0} outAt={27.95} accent={ORANGE} y={TY - 52} size={96} weight={800} />
         <Kinetic t={t} text="with my ~heart.~" inAt={26.5} outAt={27.98} accent={ORANGE} y={TY + 58} size={96} weight={800} />
