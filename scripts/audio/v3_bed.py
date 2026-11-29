@@ -8,7 +8,7 @@ Video timeline (video = music + 0.48 in the two normal sections, so every beat l
   16.10-16.55 tape stop: playback rate 1 -> 0 (the record stops as we fall into the grooves)
   16.55-22.55 the breakdown slowed to 0.82x and muffled (low-pass): sick, heavy
   22.55-24.48 silence ("But...")
-  24.48-46.50 music 24.00-46.02, normal: the drop hits exactly on the comeback (24.50)
+  24.48-54.50 music 24.00-54.02, normal: the drop hits exactly on the comeback (24.50)
 """
 import subprocess
 import sys
@@ -20,7 +20,7 @@ SR = 44100
 src_path, out_path = sys.argv[1], sys.argv[2]
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src_path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
 src = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
-DUR = 46.5
+DUR = 54.5
 out = np.zeros((int(DUR * SR), 2))
 
 
@@ -64,7 +64,7 @@ sos = butter(4, 900, btype="low", fs=SR, output="sos")
 sick = sosfilt(sos, sick, axis=0) * 10 ** (-3 / 20)
 place(16.55, fade(sick, 0.35, 0.45))
 # 4) silence, then 5) the comeback on the drop
-seg = src[int(24.0 * SR) : int(46.02 * SR)].copy()
+seg = src[int(24.0 * SR) : int(54.02 * SR)].copy()
 place(24.48, fade(seg, 0.0, 0.0))
 
 pk = np.max(np.abs(out))

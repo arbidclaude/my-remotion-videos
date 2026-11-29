@@ -1,12 +1,12 @@
 {
- "duration": 46.5,
+ "duration": 54.5,
  "music": {
   "file": "public/audio/v3-bed.wav",
   "segments": [
    [
     0,
     0,
-    46.5
+    54.5
    ]
   ],
   "fadeIn": 0.01,
@@ -268,12 +268,69 @@
   ],
   [
    42.75,
-   "@shimmer-sparkle-sweep",
-   -19,
+   "@paper-slide",
+   -23,
    0
   ],
   [
-   43.6,
+   43.0,
+   "@marker-pen-line",
+   -26,
+   0.2,
+   0.7
+  ],
+  [
+   43.25,
+   "@shimmer-sparkle-sweep",
+   -17,
+   0
+  ],
+  [
+   43.25,
+   "@chime-crystal",
+   -18,
+   0
+  ],
+  [
+   43.5,
+   "@ui-popup-dry",
+   -24,
+   0
+  ],
+  [
+   45.2,
+   "@sparkle-touch",
+   -24,
+   0.2,
+   1.2
+  ],
+  [
+   46.9,
+   "@paper-slide",
+   -25,
+   0
+  ],
+  [
+   48.95,
+   "@light-sweep-magic",
+   -21,
+   0,
+   2.0
+  ],
+  [
+   50.5,
+   "@air-woosh-quick",
+   -22,
+   0
+  ],
+  [
+   50.75,
+   "@shimmer-sparkle-sweep",
+   -21,
+   0
+  ],
+  [
+   51.6,
    "@typewriter-digital",
    -27,
    0,

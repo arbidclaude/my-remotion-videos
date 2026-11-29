@@ -10,13 +10,14 @@ import { FPS, clamp, easeInExpo, easeInOut, easeOut, easeOutBack, easeOutExpo, l
 /* story. Music: Mixkit "Sounds Good" at 120 BPM, re-cut by            */
 /* scripts/audio/v3_bed.py so every beat lands on 0.5 + 0.5k s.         */
 /* ================================================================== */
-export const V3_DURATION = 46.5;
+export const V3_DURATION = 54.5;
 
 const ORANGE = "#FF5A1F";
 const CREAM = "#F7F1E7";
 const INK = "#141414";
 const DARK = "#0D0D0F";
 const SICK = "#E5484D";
+const GOLDC = "#B9850F"; // deep gold that still reads on cream
 const SILVER = "#DAD5CC";
 
 const CX = 540;
@@ -32,7 +33,8 @@ const STOP = 22.55; // the record (and the music) stops: "But..."
 const BACK = 24.5; // the drop: zoom back out, needle drop at 25.0
 const RES = 32.5; // side B: the result
 const END = 38.5; // the playlist
-const TITLE = 42.5;
+const GOLD = 42.5; // the record goes gold, framed like an award plaque
+const TITLE = 50.5;
 
 type Hobby = { at: number; name: string; title: string; cap: string; bg: string; fg: string; icon: string; size: number; tilt: number };
 const HOBBIES: Hobby[] = [
@@ -54,6 +56,7 @@ const ICON: Record<string, string> = {
   note: "M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
   heart: "M12 20.5s-7.5-4.6-9.6-9.3A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.6 4.8c-2.1 4.7-9.6 9.3-9.6 9.3z",
   pulse: CHIP_ICONS.pulse,
+  star: "M12 2.6l2.85 6.05 6.6.8-4.86 4.57 1.25 6.53L12 17.35l-5.84 3.2 1.25-6.53L2.55 9.45l6.6-.8z",
 };
 
 /* ------------------------------------------------------------------ */
@@ -68,7 +71,7 @@ const L_HEART_STUDY: Label = { bg: ORANGE, fg: CREAM, icon: "book", ring: RING_A
 const L_HEART: Label = { bg: ORANGE, fg: CREAM, icon: "heart", ring: RING_A };
 const L_SIDE_B: Label = { bg: CREAM, fg: INK, text: "P3", ring: "SIDE B · RESULTS · " };
 const L_LIST: Label = { bg: ORANGE, fg: CREAM, icon: "note", ring: "BEYOND THE GRADES · " };
-const L_FINAL: Label = { bg: ORANGE, fg: CREAM, ring: "BEYOND THE GRADES · OPLA 2026 · " };
+const L_GOLD: Label = { bg: CREAM, fg: "#8A6212", icon: "star", ring: "OPLA 2026 · BEYOND THE GRADES · " };
 // [time, label, flip?]  flip=false: swapped without the coin flip (hidden by a bigger move)
 const LABELS: [number, Label, boolean][] = [
   [0, L_STUDY, false],
@@ -89,7 +92,7 @@ const LABELS: [number, Label, boolean][] = [
   [30.5, L_HEART_STUDY, true],
   [RES + 0.225, L_SIDE_B, false], // swapped at the side flip's 90 degrees
   [END + 0.3, L_LIST, false],
-  [TITLE + 0.3, L_FINAL, false],
+  [GOLD + 0.75, L_GOLD, true], // flips as the record turns gold
 ];
 const FLIP = 0.07;
 const labelAt = (t: number): { label: Label; squash: number } => {
@@ -116,7 +119,8 @@ const omega = (t: number) => {
   if (t < 25.0) return 0;
   if (t < 25.4) return lerp(0, 240, (t - 25.0) / 0.4);
   if (t < RES) return 240;
-  return 200;
+  if (t < GOLD + 0.6) return 200;
+  return lerp(200, 60, clamp((t - GOLD - 0.6) / 1.2)); // framed: a slow, proud spin
 };
 const ANG_RATE = 600;
 const ANG: number[] = (() => {
@@ -162,7 +166,8 @@ const zoomed = (e: number) => {
 };
 const RES_POS = { x: 540, y: 640, s: 0.72 };
 const ART_POS = { x: 205, y: 434, s: 0.16 }; // album art in the playlist card
-const FINAL_POS = { x: 540, y: 660, s: 0.78 };
+const GOLD_POS = { x: 540, y: 560, s: 0.6 }; // inside the award frame
+const FRAME = { x: 270, y: 300, w: 540, h: 650 };
 const camAt = (t: number) => {
   if (t < 0.5) {
     const e = easeOutExpo(clamp(t / 0.5));
@@ -178,8 +183,8 @@ const camAt = (t: number) => {
   const mv = (a: { x: number; y: number; s: number }, b: { x: number; y: number; s: number }, k: number) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), k)) });
   const base = { x: CX, y: CY, s: 1 };
   if (t < END) return mv(base, RES_POS, prog(t, RES + 0.15, RES + 0.7, easeInOut));
-  if (t < TITLE) return mv(RES_POS, ART_POS, prog(t, END, END + 0.55, easeInOut));
-  return mv(ART_POS, FINAL_POS, prog(t, TITLE, TITLE + 0.6, easeInOut));
+  if (t < GOLD) return mv(RES_POS, ART_POS, prog(t, END, END + 0.55, easeInOut));
+  return mv(ART_POS, GOLD_POS, prog(t, GOLD, GOLD + 0.6, easeInOut));
 };
 // tone arm: 0 = playing; positive = swung out off the record
 const armAt = (t: number) => {
@@ -242,7 +247,9 @@ const Turntable: React.FC<{ t: number }> = ({ t }) => {
   const a = angleAt(t);
   const { label, squash } = labelAt(t);
   const flip = 180 * prog(t, RES, RES + 0.45, easeInOut); // side A -> side B
-  const armOp = 1 - prog(t, END, END + 0.3) + prog(t, TITLE + 0.3, TITLE + 0.6);
+  const armOp = 1 - prog(t, END, END + 0.3);
+  const gold = prog(t, GOLD + 0.45, GOLD + 1.05, easeInOut);
+  const sweep = prog(t, GOLD + 0.45, GOLD + 1.25, easeInOut);
   const PV = { x: 408, y: -360 };
   const ND = { x: 263, y: -123 };
   const armRot = armAt(t) + armJitter(t);
@@ -284,8 +291,43 @@ const Turntable: React.FC<{ t: number }> = ({ t }) => {
               </text>
             )}
           </g>
-          <circle r={R - 1.5} fill="none" stroke="#34343A" strokeWidth={3} />
+          {gold > 0.001 && (
+            <g opacity={gold}>
+              <defs>
+                <radialGradient id="v3gold" cx="0" cy="0" r={R} gradientUnits="userSpaceOnUse">
+                  <stop offset="0.3" stopColor="#F3D27A" />
+                  <stop offset="0.72" stopColor="#D6A536" />
+                  <stop offset="1" stopColor="#A9761A" />
+                </radialGradient>
+              </defs>
+              <circle r={R} fill="url(#v3gold)" />
+              <g transform={`rotate(${a})`}>
+                {GROOVES.map((g, i) => (
+                  <circle key={i} r={g.r} fill="none" stroke="#7A5208" strokeOpacity={g.o * 3.2} strokeWidth={1.2} />
+                ))}
+                {TRACK_GAPS.map((r) => (
+                  <circle key={r} r={r} fill="none" stroke="#8A5E0C" strokeOpacity={0.55} strokeWidth={4} />
+                ))}
+              </g>
+              <g transform={`scale(${squash}, 1)`}>
+                <g transform={`rotate(${a})`}>
+                  <LabelArt label={label} />
+                </g>
+              </g>
+            </g>
+          )}
+          <circle r={R - 1.5} fill="none" stroke={gold > 0.5 ? "#B07F1C" : "#34343A"} strokeWidth={3} />
         </svg>
+        {sweep > 0 && sweep < 1 && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "50%",
+              background: `linear-gradient(115deg, transparent ${sweep * 170 - 55}%, rgba(255,250,225,0.85) ${sweep * 170 - 35}%, transparent ${sweep * 170 - 15}%)`,
+            }}
+          />
+        )}
         {/* specular sheen: fixed to the light, not to the record */}
         <div
           style={{
@@ -593,9 +635,9 @@ const Result: React.FC<{ t: number }> = ({ t }) => {
 const TRACKS: [string, string][] = [...HOBBIES.map((h): [string, string] => [h.title, h.bg]), ["Study", ORANGE]];
 const CARD = { left: 110, top: 330, w: 860, rowH: 92, head: 160 };
 const Playlist: React.FC<{ t: number }> = ({ t }) => {
-  if (t < END + 0.1 || t > TITLE + 0.5) return null;
+  if (t < END + 0.1 || t > GOLD + 0.5) return null;
   const inP = prog(t, END + 0.15, END + 0.6, easeOutExpo);
-  const out = prog(t, TITLE - 0.1, TITLE + 0.3, easeInExpo);
+  const out = prog(t, GOLD - 0.1, GOLD + 0.3, easeInExpo);
   const h = CARD.head + TRACKS.length * CARD.rowH + 30;
   return (
     <div
@@ -644,6 +686,54 @@ const Playlist: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ------------------------------------------------------------------ */
+/* The gold record award: a frame draws on around it, with a plate      */
+/* ------------------------------------------------------------------ */
+const AwardFrame: React.FC<{ t: number }> = ({ t }) => {
+  if (t < GOLD + 0.15) return null;
+  const d = prog(t, GOLD + 0.2, GOLD + 0.9, easeInOut);
+  const mat = prog(t, GOLD + 0.55, GOLD + 1.0, easeOut);
+  const plate = prog(t, GOLD + 1.0, GOLD + 1.5, easeOutExpo);
+  const { x, y, w, h } = FRAME;
+  const per = 2 * (w + h);
+  return (
+    <>
+      {/* warm glow behind the award */}
+      <div style={{ position: "absolute", left: x - 260, top: y - 200, width: w + 520, height: h + 400, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(233,180,60,0.30), transparent)", opacity: mat }} />
+      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 18, background: "#F4EBD9", boxShadow: "0 40px 90px rgba(90,60,25,0.22), inset 0 0 0 1px rgba(90,60,25,0.08)", opacity: mat }} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <rect x={x} y={y} width={w} height={h} rx={18} fill="none" stroke="#3B2617" strokeWidth={22} strokeDasharray={`${per * d} ${per}`} />
+        <rect x={x + 14} y={y + 14} width={w - 28} height={h - 28} rx={8} fill="none" stroke="#C9A24A" strokeOpacity={0.7 * mat} strokeWidth={2} />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: x + 36,
+          top: y + h - 128,
+          width: w - 72,
+          height: 88,
+          borderRadius: 8,
+          background: "linear-gradient(180deg, #E9C66E, #C2922C)",
+          boxShadow: "0 6px 14px rgba(90,60,25,0.25), inset 0 1px 0 rgba(255,255,255,0.6)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 4,
+          opacity: plate,
+          transform: `translateY(${(1 - plate) * 16}px)`,
+          color: "#4A3208",
+          fontFamily: MONO,
+          letterSpacing: 1.2,
+        }}
+      >
+        <div style={{ fontSize: 20, fontWeight: 500 }}>OUTSTANDING PEARSON LEARNER AWARDS</div>
+        <div style={{ fontSize: 16, opacity: 0.8, letterSpacing: 2 }}>2026 · BEYOND THE GRADES</div>
+      </div>
+    </>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /* Screen-level punch on the big hits                                   */
 /* ------------------------------------------------------------------ */
 const KICKS: [number, number][] = [
@@ -655,6 +745,7 @@ const KICKS: [number, number][] = [
   [29.0, 0.015],
   [30.5, 0.025],
   [P3_AT, 0.035],
+  [GOLD + 0.75, 0.025],
   [TITLE + 0.25, 0.015],
 ];
 const kick = (t: number) => KICKS.reduce((k, [a, amp]) => (t >= a && t < a + 0.8 ? k + amp * Math.exp(-(t - a) * 7) : k), 0);
@@ -675,7 +766,7 @@ const BLUR_WINDOWS: number[][] = [
   [RES - 0.02, RES + 0.75, 6],
   [P3_AT - 0.02, P3_AT + 0.4, 6],
   [END - 0.05, END + 0.6, 6],
-  [TITLE - 0.12, TITLE + 0.65, 6],
+  [GOLD - 0.12, GOLD + 0.65, 6],
 ];
 
 /* ================================================================== */
@@ -688,6 +779,7 @@ const V3Scene: React.FC = () => {
       {(t < DARK_A || t >= BACK + 0.5) && <Ambience t={t} tint={ORANGE} strength={0.45} />}
       <AbsoluteFill style={{ transform: `translateX(${shake(t)}px) scale(${k})`, transformOrigin: "540px 900px" }}>
         <Playlist t={t} />
+        <AwardFrame t={t} />
         <Turntable t={t} />
         <Throb t={t} />
         <NowPlaying t={t} />
@@ -714,11 +806,17 @@ const V3Scene: React.FC = () => {
         <Kinetic t={t} text="in *3 out of 4* subjects." inAt={35.0} outAt={38.25} accent="#FFFFFF" y={1458} size={64} />
         {/* the playlist + title */}
         <Kinetic t={t} text="Life was never|~one track.~" inAt={40.55} outAt={42.3} accent={ORANGE} y={TY} size={100} weight={800} />
-        <Kinetic t={t} text="Beyond the|~Grades.~" inAt={TITLE + 0.25} outAt={99} accent={ORANGE} y={1172} size={150} weight={800} />
-        <TypedTags t={t} at={TITLE + 1.1} lines={["#OPLA2026  #BeyondTheGrades", "#PearsonLearnerCreator"]} y={1376} accent={ORANGE} size={32} />
+        {/* gold: the award, then the push to the viewer */}
+        <Kinetic t={t} text="Every gold record|has a ~side~ ~A.~" inAt={GOLD + 0.8} outAt={GOLD + 2.2} accent={GOLDC} y={1200} size={96} weight={800} />
+        <Kinetic t={t} text="This year,|~mine~ went gold." inAt={GOLD + 2.7} outAt={GOLD + 3.95} accent={GOLDC} y={1200} size={96} weight={800} />
+        <Kinetic t={t} text="Whatever's playing|in your life,|~keep~ ~going.~" inAt={GOLD + 4.4} outAt={GOLD + 5.95} accent={ORANGE} y={1200} size={88} />
+        <Kinetic t={t} text="Your record could|go ~gold~ next." inAt={GOLD + 6.45} outAt={TITLE - 0.3} accent={GOLDC} y={1200} size={96} weight={800} />
+        <Kinetic t={t} text="Beyond the|~Grades.~" inAt={TITLE + 0.25} outAt={99} accent={ORANGE} y={1150} size={130} weight={800} />
+        <TypedTags t={t} at={TITLE + 1.1} lines={["#OPLA2026  #BeyondTheGrades", "#PearsonLearnerCreator"]} y={1352} accent={ORANGE} size={32} />
       </AbsoluteFill>
       <Sparkles t={t} at={P3_AT + 0.1} x={540} y={1120} color="#FFFFFF" n={12} spread={260} seed={3} />
-      <Sparkles t={t} at={TITLE + 0.6} x={790} y={1250} color={ORANGE} n={10} spread={200} seed={8} />
+      <Sparkles t={t} at={GOLD + 1.0} x={540} y={560} color="#E9B43C" n={14} spread={300} seed={8} />
+      <Sparkles t={t} at={TITLE + 0.6} x={760} y={1225} color={ORANGE} n={10} spread={200} seed={9} />
     </AbsoluteFill>
   );
 };
