@@ -7,4 +7,4 @@ Download: open a file and click **Download raw file**.
 
 Music: Mixkit Stock Music Free License (Staring at the Night Sky; Finding Myself).
 
-- **V3-OnRepeat.mp4** (46.5 s): A.K.M. Tajammur Rahman's OPLA 2026 "Beyond the Grades" entry. Download: https://github.com/arbidclaude/my-remotion-videos/raw/videos/V3-OnRepeat.mp4
+- **V3-OnRepeat.mp4** (54.5 s): A.K.M. Tajammur Rahman's OPLA 2026 "Beyond the Grades" entry. Download: https://github.com/arbidclaude/my-remotion-videos/raw/videos/V3-OnRepeat.mp4
