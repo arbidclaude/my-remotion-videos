@@ -74,3 +74,6 @@ Two vertical films were rebuilt from scratch in Remotion from client cuts (`publ
   - **Editing timings:** keep writing visual times and cues in story time, then re-run `beatalign.py` (`--apply`) and `mix.py`.
 - **Stills for review:** `node scripts/stills.mjs <compId> <outDir> <seconds…>`.
 - **Rendering:** pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`, because remotion.media is not reachable from the cloud container.
+
+## Full reference library
+Every Drive reference (39 files), with what to borrow, the 10 colour palettes and the code version of the AE glow: see `docs/reference-library.md`. Read it before planning any new video.
