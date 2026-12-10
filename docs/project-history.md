@@ -76,6 +76,12 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
 - Master at −16 LUFS, true peak below −4 dBTP. Big moments sit on beats (`beatalign.py`).
 
 ## Environment notes
-- Cloud environment "my-remotion-videos" allows the Google Drive download hosts and Mixkit.
+- **Allowed hosts:** cloud environment "my-remotion-videos" allows:
+  - Google Drive and Mixkit/Pixabay
+  - the Remotion docs and their Algolia search (so the `remotion-docs` skill works)
+  - LottieFiles (`lottiefiles.com`, `assets.lottiefiles.com`, `lottie.host`)
+  - Unsplash (`unsplash.com`, `images.unsplash.com`)
+  - Pexels (`images.pexels.com`, `videos.pexels.com`). The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
+- **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files, such as `main`, which holds only a README.
 - YouTube is blocked, so download videos to Drive first.
 - Render with the headless-shell browser path given in CLAUDE.md.
