@@ -1,0 +1,81 @@
+# Project history and decisions
+
+Everything a fresh Claude session needs to carry on this project if the original chat is lost.
+Read this together with `CLAUDE.md` (how to build and render) and `docs/reference-library.md` (every style reference).
+
+## People and preferences
+- **Saad** owns this repo and directs the work. Another student, **Arbid**, has also used the chat. Ask who is speaking if it isn't clear.
+- **Plan first:** present how a video will be built (beats, words, timing, look) and **wait for "build it"** before building.
+- **References:** when building, use motion-graphics techniques from the Drive references where they fit (see the reference library).
+- **Captions and descriptions:** no emojis (they look AI-written). Keep facts accurate and never invent story claims. Only add an AI-use disclosure when a platform or competition requires one.
+- **Adding tools:** be careful. Check every skill, plugin or package (read its code, test it here) before installing. Prefer official Remotion packages to third-party skills. Avoid duplicate or overlapping skills.
+- **Talking-head rules:** the "unslop" rules (one font, no gradient backgrounds, no filters, no fake tracking) are for edits of real footage of Saad talking, not for faceless motion pieces.
+- **Talking-head tools:** wait until Saad actually sends footage (`@remotion/captions`, whisper, a jump-cut skill).
+
+## Delivered films (all 1080×1920, 30 fps)
+| Composition | For | Concept | Notes |
+|---|---|---|---|
+| `V1-YourDot` | Saad, OPLA 2026 "Beyond the Grades" | One continuous move, built around a dot: dot → waves → code → phone → pathway → 8,000 learners → the full stop of "Grades." | 50.7 s, seamless loop |
+| `V2-GetThe60` | Saad, OPLA 2026 | Game HUD, then one score chart through 8 chapters to 59/60, ending "Now you go get the 60." | 54 s, seamless loop |
+| `V3-OnRepeat` | Arbid, OPLA 2026 | Vinyl record: hobbies hijack STUDY, headaches warp the record, comeback, side B "P3 in 3 out of 4 subjects", ending on a gold-record award frame | 54.5 s, Mixkit "Sounds Good" |
+| `V4-StudyTips` | Saad, OPLA 2026 | "5 Study Tips Nobody Tells You": AI explains (it doesn't answer), try before checking, spaced review 1/3/7 days, teach it out loud, start earlier | 48.5 s, Mixkit "Sweet September" |
+
+- All four OPLA entries were posted, and that project is finished.
+- Final MP4s live on the `videos` branch.
+- The critique rounds are logged in `docs/critique-log.md`.
+
+## Open idea list (next video, not started)
+Saad asked for something "spicy, kinetic and really cool looking", a faceless motion-design piece. The proposed ideas:
+1. **OVERCLOCK** (recommended):
+   - **Look:** near-black with a dot grid and the Cyber Lime palette.
+   - **Opening:** a typing cursor blows up into a giant glowing word.
+   - **Middle:**
+     - words slam in on the beat with a glow sweep and shockwave rings
+     - a slot-machine word picker
+     - a dashed outline, then a pixel shatter
+   - **Ending:** a glossy 3D slam, then a single lime dot.
+   - **Length:** about 20 s.
+2. **TYPE FIGHT:** a bold sans versus a serif italic, with health bars and a K.O.
+3. **PROMPT → WORLD:** each typed word transforms the screen.
+4. **GRAVITY:** words with physics.
+5. **404 REALITY:** the video pretends to break, then reboots.
+6. **BEAT MAP:** a typographic music visualiser.
+
+**Still waiting on Saad's answers:**
+- Which idea?
+- What words or name go on screen?
+- Vertical or horizontal?
+
+## Future project types Saad mentioned
+- Kinetic typography pieces.
+- Launch and promo videos.
+- Edits that look like After Effects.
+- Later: edits of real footage of Saad talking.
+
+## Tooling decisions (see CLAUDE.md "Toolkit")
+- **Installed and verified:**
+  - `@remotion/effects`, which **needs `--gl=vulkan`**, or it renders black
+  - `@remotion/transitions` and `@remotion/noise`
+  - the Inter Variable and Roboto Flex variable fonts
+  - the `remotion-motion` skill (our audio rules override it)
+  - the `Lab-ToolkitCheck` smoke test
+- **Considered and skipped:**
+  - HyperFrames (a second engine) and Open Montage
+  - `animation-styles` (illustrated styles; keep in mind for illustrated work)
+  - `remotion-cinematic-skill` (unclear licence)
+  - extra QA and critique skills, and duplicate motion skills
+  - general dev-workflow packs (Superpowers, Spec Kit, SuperClaude, gstack, Task Master)
+  - Claude Mem (this file does the job, with no background service)
+  - Caveman
+- **Maybe, not yet checked:** Taste (art-direction rules) and Context7 (up-to-date docs).
+- **Already available as plugins:** Humanizer, Frontend Design and the marketing skills (useful for captions and hooks).
+
+## Audio rules
+- Real recorded SFX only (CC0 in `public/sfx/cc0/`, plus Mixkit fetched by `scripts/audio/fetch-assets.sh`).
+- Music from Mixkit. Pixabay blocks bots. Commercial songs (e.g. "Dracula") were ruled out over copyright.
+- Master at −16 LUFS, true peak below −4 dBTP. Big moments sit on beats (`beatalign.py`).
+
+## Environment notes
+- Cloud environment "my-remotion-videos" allows the Google Drive download hosts and Mixkit.
+- YouTube is blocked, so download videos to Drive first.
+- Render with the headless-shell browser path given in CLAUDE.md.

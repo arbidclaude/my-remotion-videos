@@ -75,6 +75,9 @@ Two vertical films were rebuilt from scratch in Remotion from client cuts (`publ
 - **Stills for review:** `node scripts/stills.mjs <compId> <outDir> <seconds…>`.
 - **Rendering:** pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`, because remotion.media is not reachable from the cloud container.
 
+## Project memory
+Start every new session by reading `docs/project-history.md` (people, preferences, delivered films, open ideas, tooling decisions).
+
 ## Full reference library
 Every Drive reference (39 files), with what to borrow, the 10 colour palettes and the code version of the AE glow: see `docs/reference-library.md`. Read it before planning any new video.
 
