@@ -19,3 +19,12 @@ loadFont({ family: "Instrument Serif", weight: "400", style: "italic", url: stat
 export const SANS = "Inter, sans-serif";
 export const MONO = "'JetBrains Mono', monospace";
 export const SERIF = "'Instrument Serif', serif";
+
+// Variable fonts for kinetic typography (SIL OFL, see public/fonts/*-OFL.txt).
+// Animate weight with `fontVariationSettings: "'wght' 100..900"` (or fontWeight),
+// and Roboto Flex width with "'wdth' 25..151" plus its extra axes (GRAD, XTRA, YOPQ...).
+loadFont({ family: "Inter Variable", weight: "100 900", url: staticFile("fonts/inter-variable-latin-wght.woff2"), format: "woff2" });
+loadFont({ family: "Roboto Flex", weight: "100 1000", stretch: "25% 151%", url: staticFile("fonts/roboto-flex-variable-latin-full.woff2"), format: "woff2" });
+
+export const SANS_VAR = "'Inter Variable', sans-serif";
+export const FLEX = "'Roboto Flex', sans-serif";
