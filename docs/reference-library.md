@@ -77,6 +77,12 @@ IDs: 1c5ms25jK7od8t7bSAXJekP_pwlOiIgEo, 1YBrp-A59fI9kP3_QiyRzDFxZP9L50_CZ, 1gCE1
 In AE: duplicate the text; the bottom copy is the base, and the top copy gets an animated slanted mask that sweeps across; a 4-colour grey gradient drives a Compound Blur; Colorama tints it blue; precompose; Linear Colour Key removes black; finish with Glow.
 In Remotion: a white base word, plus a copy behind it blurred at 3 radii (e.g. 6/18/48 px) and tinted with the accent, masked by a moving slanted strip (linear-gradient mask), using `mix-blend-mode: screen`. The glow travels along the word.
 
+## Batch 7 (Dec 10)
+| Drive ID | What it is | Borrow |
+|---|---|---|
+| 1mFh-ULcJze22sq643TuIgSYxSDXkptbl | Discord "game night" concept, shown next to its hand-drawn storyboard ("Drawing" panel) | a typed message that grows into a giant headline, LA/Seoul time-zone clock cards, a typing indicator and reply bubbles as story beats, avatar dots orbiting "game night · 5 in voice", a night-blue to sunrise-pink sky shift, a punchline by retyping one word ("game night" → "game morning"), a logo ringed by avatars. **Method:** a sketch storyboard first, then the build. |
+| 1Ke49-WpVc2S0XE1Q5O0AWBV9R3tc2kWr | Instagram recording, Dec 10 (said to list plugins to add). **Not shared by link yet, not studied.** | (pending) |
+
 ## Other Drive videos (not references)
 - 10-qZek5Gp05bkTwBtW_U_Nrd4AKMJUq_: Saad's client cut v1
 - 1idG-PBkd5QzgTojlnxm7d4I9qbd6Mag_: Saad's client cut v2
