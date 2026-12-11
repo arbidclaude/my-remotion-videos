@@ -72,6 +72,7 @@ Two vertical films were rebuilt from scratch in Remotion from client cuts (`publ
   - **The warp:** a list of `[videoTime, storyTime]` points that moves every big hit onto a beat, with the clock speed kept between 0.8× and 1.25×.
   - **How it's applied:** the compositions read it (`makeWarp` in `lib.ts`), and `mix.py` maps the SFX cue times (written in story time) through it.
   - **Editing timings:** keep writing visual times and cues in story time, then re-run `beatalign.py` (`--apply`) and `mix.py`.
+- **Transcribe a reference's voiceover:** `python3 -I scripts/transcribe.py <video> [--words]` (faster-whisper; `--words` gives word start times for captions).
 - **Stills for review:** `node scripts/stills.mjs <compId> <outDir> <seconds…>`.
 - **Rendering:** pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`, because remotion.media is not reachable from the cloud container.
 

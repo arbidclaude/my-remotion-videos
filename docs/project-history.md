@@ -88,7 +88,13 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - LottieFiles (`lottiefiles.com`, `assets.lottiefiles.com`, `lottie.host`)
   - Unsplash (`unsplash.com`, `images.unsplash.com`)
   - Pexels (`images.pexels.com`, `videos.pexels.com`).
-  - Remocn (`remocn.dev`, `cdn.remocn.dev`). The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
+  - Remocn (`remocn.dev`, `cdn.remocn.dev`).
+  - **Hugging Face**, for speech-to-text models (`scripts/transcribe.py`): `huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `us.aws.cdn.hf.co`, `cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`.
+  - **Brand logos and assets:** `svgl.app`, `api.svgl.app` (logos), `cdn.jsdelivr.net` (assets).
+  - **Free media:**
+    - `commons.wikimedia.org`, `upload.wikimedia.org` and `api.openverse.org`. Wikimedia and Openverse rate-limit anonymous bursts (429), so space out requests.
+    - `coverr.co` (free video).
+    - `images-api.nasa.gov`, `images-assets.nasa.gov`. The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
 - **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files, such as `main`, which holds only a README.
 - YouTube is blocked, so download videos to Drive first.
 - Render with the headless-shell browser path given in CLAUDE.md.
