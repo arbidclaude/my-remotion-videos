@@ -20,6 +20,7 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 | `V3-OnRepeat` | Arbid, OPLA 2026 | Vinyl record: hobbies hijack STUDY, headaches warp the record, comeback, side B "P3 in 3 out of 4 subjects", ending on a gold-record award frame | 54.5 s, Mixkit "Sounds Good" |
 | `V4-StudyTips` | Saad, OPLA 2026 | "5 Study Tips Nobody Tells You": AI explains (it doesn't answer), try before checking, spaced review 1/3/7 days, teach it out loud, start earlier | 48.5 s, Mixkit "Sweet September" |
 | `V5-HowClaudeWorks` | Saad | A Claude-style chat (white screen, an orange line opens the input, "can you help me with my maths homework?" is typed and sent). Then a zoom through the thinking spark into a dark room inside Claude: tokens, numbers, meaning cloud, attention ring and layer dive, training pages with helpful/honest/harmless, next-word odds. Then back out as the answer streams in, and "Not magic. Maths." | 37.65 s, Mixkit "Brainiac" (118 BPM, starts at 10.231 s so every scene change sits on a bar line) |
+| `V6-BuiltDifferent` | Saad | "Built Different": five ancient inventions that beat modern tech at one specific thing (Roman sea concrete, Iron Pillar of Delhi, Persian ice house, Lycurgus Cup, Antikythera mechanism), told as a time-travel odometer from 2026 and back, in gold blueprint line art on dark stone. Ends on "No electricity. No chips. Just genius." and a 1-5 comment prompt. Built with the video-shotcraft skill (co-creation). Spec, storyboard and sources: `docs/v6-design-spec.md` | 46.08 s, Mixkit "Epical Drums 04" (125 BPM, from 24.986 s; slams on the track's three biggest hits). Two versions: with music and SFX-only (`bgm` prop) |
 
 - All four OPLA entries were posted, and that project is finished.
 - Final MP4s live on the `videos` branch.
@@ -77,6 +78,11 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - motionmaxxing: GSAP/HTML runtime, and its taste rules ban moves Saad likes.
 - **Later, maybe:** reanimate (clone a reference move frame by frame; needs Bun and blocked downloads) and WhisperX (captions for real footage; its models download from blocked Hugging Face).
 - **Already available as plugins:** Humanizer, Frontend Design and the marketing skills (useful for captions and hooks).
+- **video-shotcraft plugin (used for V6, Dec 11):** shot-recipe cards with exact demo sources, beat-sync method, a Mixkit SFX library and an independent-review checklist. Notes for this environment:
+  - Its SFX are Mixkit files: copy the ones a film uses into `public/sfx/` and add a row with the Mixkit URL to `public/sfx/ATTRIBUTION.md`, so `fetch-assets.sh` can re-download them (they are git-ignored).
+  - Its Gallery preview clips and the "workbench" (a localhost:5198 editor) don't work from a cloud session; the workbench could be used later from the desktop app.
+  - It asks for a with-music and a no-music version of every film with music: `mix.py` writes the SFX-only mix as an optional third argument, and the composition takes a `bgm` prop (`--props=out/props-nobgm.json`).
+- **Heavy-grain dark films (V6):** per-frame grain made the CRF 16 encode 96 MB. Grain now refreshes every 3rd frame at 3.5%, and delivery is a two-pass ~8 Mbps encode with remotion-motion's dark-scene x264 settings (`aq-mode=3:aq-strength=1.0:chroma-qp-offset=-2:deadzone-inter=8:deadzone-intra=6`), checked against the master with `bgcheck.py --ref`.
 
 ## Audio rules
 - Real recorded SFX only (CC0 in `public/sfx/cc0/`, plus Mixkit fetched by `scripts/audio/fetch-assets.sh`).

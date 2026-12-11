@@ -137,7 +137,8 @@ export const Sheet: React.FC<{ children: React.ReactNode; glow?: number; style?:
 
 /* ---------------- stage: dithered stone + blueprint grid + grain ---------------- */
 export const Stone: React.FC<{ t: number; gridScale?: number }> = ({ t, gridScale = 1 }) => {
-  const f = Math.floor(t * FPS);
+  // grain refreshes every 3rd frame (10 fps): still alive, but far cheaper to encode than per-frame noise
+  const f = Math.floor((t * FPS) / 3);
   return (
     <AbsoluteFill style={{ background: C.stone }}>
       <Img src={staticFile("fx/v6-stone.png")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />
@@ -182,7 +183,7 @@ export const Stone: React.FC<{ t: number; gridScale?: number }> = ({ t, gridScal
           backgroundImage: `url(${staticFile("fx/grain.png")})`,
           backgroundSize: "512px 512px",
           backgroundPosition: `${Math.floor(hash(f) * 512)}px ${Math.floor(hash(f + 77) * 512)}px`,
-          opacity: 0.05,
+          opacity: 0.035,
           mixBlendMode: "screen",
         }}
       />
