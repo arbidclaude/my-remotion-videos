@@ -311,8 +311,10 @@ export const ChatScene: React.FC<{ t: number }> = ({ t }) => {
   // the pointer lands on the docked send button: centre (DOCK.x + DOCK.w - 36 - 28, DOCK.y + DOCK.h - 41)
   const cx = lerp(1110, DOCK.x + DOCK.w - 36 - 28 - 4, prog(t, 3.45, 3.98, easeInOut));
   const cy = lerp(1850, DOCK.y + DOCK.h - 41 - 2, prog(t, 3.45, 3.98, easeInOut)) - 60 * Math.sin(Math.PI * prog(t, 3.45, 3.98));
+  const drift = 1 + 0.045 * prog(t, T.reply - 0.2, T.notMagic + 0.4, easeInOut);
   return (
     <AbsoluteFill style={{ background: bg }}>
+      <AbsoluteFill style={{ transformOrigin: "540px 820px", transform: `scale(${drift})` }}>
       <AbsoluteFill style={{ transformOrigin: `${SC.x}px ${SC.y}px`, transform: `translate(${dx}px, ${dy}px) scale(${s})` }}>
         {others && (
           <>
@@ -325,6 +327,7 @@ export const ChatScene: React.FC<{ t: number }> = ({ t }) => {
           </>
         )}
         <ThinkingRow t={t} />
+      </AbsoluteFill>
       </AbsoluteFill>
       <Cursor t={t} x={cx} y={cy} clickAt={T.click} opacity={prog(t, 3.45, 3.62) * (1 - prog(t, T.click + 0.3, T.click + 0.55))} scale={1.15} />
       <Kinetic t={t} text="One *token* at a time." inAt={31.85} outAt={34.2} accent={C.orange} color={C.ink} y={1040} size={62} weight={700} />
@@ -341,9 +344,11 @@ export const Ending: React.FC<{ t: number }> = ({ t }) => {
   const white = prog(t, T.toWhite, T.toWhite + 0.55, easeInOut);
   const word = "Not magic.";
   const m = prog(t, T.maths, T.maths + 0.45, easeOutExpo);
+  const drift = 1 + 0.03 * prog(t, T.notMagic, T.toWhite + 0.6, easeInOut);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: C.app, opacity: veil * 0.94 }} />
+      <AbsoluteFill style={{ transformOrigin: "540px 960px", transform: `scale(${drift})` }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", fontFamily: SANS_VAR, fontSize: 132, letterSpacing: "-0.04em", lineHeight: 1, color: C.ink }}>
         {word.split("").map((ch, i) => {
           const p = prog(t, T.notMagic + i * 0.028, T.notMagic + 0.5 + i * 0.028, easeOutExpo);
@@ -359,6 +364,7 @@ export const Ending: React.FC<{ t: number }> = ({ t }) => {
           Maths.
         </div>
       )}
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: C.white, opacity: white }} />
     </AbsoluteFill>
   );
