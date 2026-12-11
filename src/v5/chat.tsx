@@ -311,10 +311,12 @@ export const ChatScene: React.FC<{ t: number }> = ({ t }) => {
   // the pointer lands on the docked send button: centre (DOCK.x + DOCK.w - 36 - 28, DOCK.y + DOCK.h - 41)
   const cx = lerp(1110, DOCK.x + DOCK.w - 36 - 28 - 4, prog(t, 3.45, 3.98, easeInOut));
   const cy = lerp(1850, DOCK.y + DOCK.h - 41 - 2, prog(t, 3.45, 3.98, easeInOut)) - 60 * Math.sin(Math.PI * prog(t, 3.45, 3.98));
-  const drift = 1 + 0.045 * prog(t, T.reply - 0.2, T.notMagic + 0.4, easeInOut);
+  // read holds keep moving: a slight push while the prompt types, and while the answer streams and holds
+  const typingPush = 0.025 * prog(t, T.typeAt - 0.1, typingDone, easeInOut) * (1 - prog(t, T.pullBack, T.pullBack + 0.55, easeInOut));
+  const drift = 1 + typingPush + 0.045 * prog(t, T.reply - 0.2, T.notMagic + 0.4, easeInOut);
   return (
     <AbsoluteFill style={{ background: bg }}>
-      <AbsoluteFill style={{ transformOrigin: "540px 820px", transform: `scale(${drift})` }}>
+      <AbsoluteFill style={{ transformOrigin: t < T.click ? "540px 960px" : "540px 820px", transform: `scale(${drift})` }}>
       <AbsoluteFill style={{ transformOrigin: `${SC.x}px ${SC.y}px`, transform: `translate(${dx}px, ${dy}px) scale(${s})` }}>
         {others && (
           <>

@@ -751,10 +751,14 @@ const TopShade: React.FC<{ t: number }> = ({ t }) => {
 export const Interior: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill style={{ background: C.dark }}>
     <Room t={t} />
-    <TokenBlocks t={t} />
-    <CutFlash t={t} />
-    <TokenCount t={t} />
-    <NumberColumns t={t} />
+    {/* a slow push across tokens + numbers so the read holds keep moving; it eases back out
+        while the columns collapse, so the dots hand over to the meaning cloud exactly */}
+    <AbsoluteFill style={{ transformOrigin: `${CX}px ${CY}px`, transform: `scale(${1 + 0.04 * prog(t, 6.3, 13.6, easeInOut) * (1 - prog(t, 13.6, 14.2, easeInOut))})` }}>
+      <TokenBlocks t={t} />
+      <CutFlash t={t} />
+      <TokenCount t={t} />
+      <NumberColumns t={t} />
+    </AbsoluteFill>
     <CloudWords t={t} />
     <RingLayers t={t} />
     <TokenNodes t={t} />
