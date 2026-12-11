@@ -81,7 +81,7 @@ In Remotion: a white base word, plus a copy behind it blurred at 3 radii (e.g. 6
 | Drive ID | What it is | Borrow |
 |---|---|---|
 | 1mFh-ULcJze22sq643TuIgSYxSDXkptbl | Discord "game night" concept, shown next to its hand-drawn storyboard ("Drawing" panel) | a typed message that grows into a giant headline, LA/Seoul time-zone clock cards, a typing indicator and reply bubbles as story beats, avatar dots orbiting "game night · 5 in voice", a night-blue to sunrise-pink sky shift, a punchline by retyping one word ("game night" → "game morning"), a logo ringed by avatars. **Method:** a sketch storyboard first, then the build. |
-| 1Ke49-WpVc2S0XE1Q5O0AWBV9R3tc2kWr | Instagram recording, Dec 10 (said to list plugins to add). **Not shared by link yet, not studied.** | (pending) |
+| 1Ke49-WpVc2S0XE1Q5O0AWBV9R3tc2kWr | "5 free GitHub repos that turn Claude into a motion designer" (talking head plus screen demos) | Tools named: `Leonxlnx/cinetic` (Remotion launch-film director and kit, 192 moves), `NiazMorshed2007/reanimate` (clone a reference animation frame by frame and verify by comparison), `Tejashmakwana/motionmaxxing` (GSAP/HTML film director with an evidence-based "never ship" list), `librosa` (beat detection, which we already use), `m-bain/whisperX` (word-level captions, for real footage). Reviewed Dec 11, see project-history.md. |
 
 ## Other Drive videos (not references)
 - 10-qZek5Gp05bkTwBtW_U_Nrd4AKMJUq_: Saad's client cut v1
