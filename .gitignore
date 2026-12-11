@@ -5,3 +5,15 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Client source footage (>50MB each) — kept local only
+public/input/*.mp4
+
+# Mixkit music/SFX: licence forbids redistributing the files -> fetched by scripts/audio/fetch-assets.sh
+public/audio/*.mp3
+public/audio/*.wav
+public/sfx/*.mp3
+
+# cinetic film projects (each has its own node_modules and renders)
+films/*/node_modules/
+films/*/out/
