@@ -68,6 +68,7 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - Claude Mem (this file does the job, with no background service)
   - Caveman
 - **Added Dec 11:** the `cinetic` skill (launch-film director and Remotion kit with a library of finished moves). Tested with a small film: install, sheet, preview render and `check` all work here.
+- **Added Dec 11:** Remocn components. remocn.dev and cdn.remocn.dev are allowed; installed with our own `scripts/remocn-add.mjs` (not the plugin or MCP, to avoid a second competing workflow). Tested: rgb-glitch-text and kinetic-morph-text render.
 - **Checked and skipped Dec 10–11:**
   - Taste: websites only, and it adds a Stop hook.
   - Context7: needs blocked hosts and an API key; unblocking remotion.dev did the job instead.
@@ -86,7 +87,8 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - the Remotion docs and their Algolia search (so the `remotion-docs` skill works)
   - LottieFiles (`lottiefiles.com`, `assets.lottiefiles.com`, `lottie.host`)
   - Unsplash (`unsplash.com`, `images.unsplash.com`)
-  - Pexels (`images.pexels.com`, `videos.pexels.com`). The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
+  - Pexels (`images.pexels.com`, `videos.pexels.com`).
+  - Remocn (`remocn.dev`, `cdn.remocn.dev`). The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
 - **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files, such as `main`, which holds only a README.
 - YouTube is blocked, so download videos to Drive first.
 - Render with the headless-shell browser path given in CLAUDE.md.

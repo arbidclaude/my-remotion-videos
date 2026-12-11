@@ -6,7 +6,9 @@ import path from "node:path";
 import fs from "node:fs";
 const [, , id, outDir, ...times] = process.argv;
 fs.mkdirSync(outDir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+// Same "@/" alias as remotion.config.ts (Remocn components import through it); the Node API doesn't read that file.
+const webpackOverride = (c) => ({ ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), "@": path.resolve("src") } } });
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), webpackOverride });
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = process.env.REMOTION_GL ? { gl: process.env.REMOTION_GL } : {};
 const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });

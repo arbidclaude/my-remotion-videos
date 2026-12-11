@@ -89,6 +89,12 @@ Every Drive reference (39 files), with what to borrow, the 10 colour palettes an
 - **Variable fonts** (`src/premium/fonts.ts`): `SANS_VAR` = Inter Variable (`'wght' 100–900`), `FLEX` = Roboto Flex (`'wght' 100–1000`, `'wdth' 25–151`, plus GRAD/XTRA/YOPQ axes). Animate with `fontVariationSettings`. Weight/width morphs are the signature kinetic-type move.
 - **`Lab-ToolkitCheck`** (`src/lab/ToolkitCheck.tsx`): a 4 s smoke test of all of the above. Render its stills with Vulkan after any upgrade to confirm the toolkit still works.
 - **`cinetic` skill** (launch films, kinetic type, logo reveals): a director's method, a Remotion kit and a library of finished moves (`frames.mjs library`), plus a frame-measuring `check`. Films are separate projects under `films/<name>/`. See the project note at the top of its SKILL.md (browser path, −16 LUFS, our rules win).
+- **Remocn components** (940 MIT Remotion components from remocn.dev: type effects, transitions, UI scenes, templates):
+  - **Install:** `node scripts/remocn-add.mjs <name> [...]`. The shadcn CLI can't run here (ui.shadcn.com is blocked), so this script fetches each component and its `@remocn/*` dependencies into `src/components/remocn/` and `src/lib/remocn/`.
+  - **Find:** search the catalogue at `https://remocn.dev/llms-components.txt` or `https://remocn.dev/r/registry.json`.
+  - **Fonts:** components read their font from `--font-geist-sans`, so wrap them in `style={{ ["--font-geist-sans" as string]: SANS }}`. They often paint their own background; override it to match the film.
+  - **Imports:** they import through `@/` → `src/` (alias in `tsconfig.json`, `remotion.config.ts` and `scripts/stills.mjs`). Smoke test: `Lab-RemocnCheck`.
+  - **Overlap:** cinetic is the default director; use Remocn as a parts bin when a needed move is missing.
 - **`remotion-motion` skill**: finish quality on dark pieces (banding-free glows, BT.709, background checks). Our audio rules override its own.
 - Not installed on purpose: real-footage tools (`@remotion/captions`, whisper, jump-cut skills) until we edit real footage; HyperFrames (a second engine); duplicate motion skills.
 
