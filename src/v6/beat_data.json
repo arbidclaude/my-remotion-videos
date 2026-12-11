@@ -1,0 +1,35 @@
+{
+ "source": "public/audio/epical-drums-04.mp3 (Mixkit #679, Epical Drums 04, Grigoriy Nuzhny)",
+ "bpm": 125.00267837536538,
+ "T": 0.4799897152589681,
+ "t0": 0.026912023346232772,
+ "video_offset_beats": 52,
+ "music_start": 24.986377216812578,
+ "grid_candidates": {
+  "2x": {
+   "T": 0.23999485762948405,
+   "match": 0.9699074074074074,
+   "mean_abs_ms": 15.251042499686669,
+   "drift_ms_total": 0.5139548486948344
+  },
+  "1x": {
+   "T": 0.4799897152589681,
+   "match": 0.9768518518518519,
+   "mean_abs_ms": 15.60205865169098,
+   "drift_ms_total": 2.6833653211852924
+  },
+  "0.5x": {
+   "T": 0.9599794305179362,
+   "match": 1.0,
+   "mean_abs_ms": 17.02757275665862,
+   "drift_ms_total": 0.5610696644284247
+  }
+ },
+ "winner": "1x",
+ "winner_reason": "highest onset coverage; residual max 12.8 ms, mean 3.5 ms; 4-beat bars with strong downbeats",
+ "slams": {
+  "b4 counter lock": 26.906336077848444,
+  "b72 gears assemble": 59.54563671545828,
+  "b88 Just genius": 67.22547215960176
+ }
+}

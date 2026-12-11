@@ -1,4 +1,5 @@
 // usage: node scripts/stills.mjs <compId> <outDir> t1 t2 ...   (seconds)
+// STILL_SCALE=1 for full-size frames (default 0.4).
 // Compositions using @remotion/effects need the Vulkan GL backend: REMOTION_GL=vulkan node scripts/stills.mjs ...
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
@@ -14,6 +15,6 @@ const chromiumOptions = process.env.REMOTION_GL ? { gl: process.env.REMOTION_GL 
 const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
 for (const s of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(parseFloat(s) * 30));
-  await renderStill({ serveUrl, composition, frame, output: path.join(outDir, `${id}-${Number(s).toFixed(2).padStart(6, "0")}.jpg`), imageFormat: "jpeg", scale: 0.4, browserExecutable, chromiumOptions });
+  await renderStill({ serveUrl, composition, frame, output: path.join(outDir, `${id}-${Number(s).toFixed(2).padStart(6, "0")}.jpg`), imageFormat: "jpeg", scale: Number(process.env.STILL_SCALE ?? 0.4), browserExecutable, chromiumOptions });
 }
 console.log("done");

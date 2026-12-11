@@ -31,3 +31,22 @@ All files from Mixkit (Mixkit Sound Effects Free License — free for commercial
 | `vinyl-scratch-back.mp3` | Vinyl forward and back scratch | https://assets.mixkit.co/active_storage/sfx/705/705-preview.mp3 |
 | `vinyl-scratch-small.mp3` | Vinyl record small scratch | https://assets.mixkit.co/active_storage/sfx/710/710-preview.mp3 |
 | `keyboard-typing-full.mp3` | Mixkit SFX Free License | Laptop keyboard typing (V5; trimmed to keyboard-typing.mp3 by fetch-assets.sh) · https://assets.mixkit.co/active_storage/sfx/1386/1386-preview.mp3 |
+| `clock-knob-spin.mp3` | Clock knob spin (V6) | https://assets.mixkit.co/active_storage/sfx/1062/1062-preview.mp3 |
+| `clock-tick-single.mp3` | Clock ticker single (V6) | https://assets.mixkit.co/active_storage/sfx/1061/1061-preview.mp3 |
+| `gear-lock-metallic.mp3` | Gear metallic lock sound (V6) | https://assets.mixkit.co/active_storage/sfx/2858/2858-preview.mp3 |
+| `bass-hit-short.mp3` | Short bass hit (V6) | https://assets.mixkit.co/active_storage/sfx/2299/2299-preview.mp3 |
+| `impact-epic-trailer.mp3` | Movie trailer epic impact (V6) | https://assets.mixkit.co/active_storage/sfx/2908/2908-preview.mp3 |
+| `whoosh-swirl.mp3` | Whoosh swirl (V6) | https://assets.mixkit.co/active_storage/sfx/1493/1493-preview.mp3 |
+| `light-aura.mp3` | Light aura (V6) | https://assets.mixkit.co/active_storage/sfx/2581/2581-preview.mp3 |
+| `sparkle-wand.mp3` | Sparkle wand (V6) | https://assets.mixkit.co/active_storage/sfx/3062/3062-preview.mp3 |
+| `water-splash.mp3` | Water splash (V6) | https://assets.mixkit.co/active_storage/sfx/1311/1311-preview.mp3 |
+| `sand-swish.mp3` | Sand swish (V6) | https://assets.mixkit.co/active_storage/sfx/1494/1494-preview.mp3 |
+| `air-woosh-deep.mp3` | Deep air woosh (V6) | https://assets.mixkit.co/active_storage/sfx/2604/2604-preview.mp3 |
+| `clockwork-mechanism.mp3` | Clockwork mechanism sound (V6) | https://assets.mixkit.co/active_storage/sfx/2822/2822-preview.mp3 |
+| `wine-glass-clink.mp3` | Wine glass clink (V6) | https://assets.mixkit.co/active_storage/sfx/2936/2936-preview.mp3 |
+| `ice-into-glass.mp3` | Dropping ice into a glass (V6) | https://assets.mixkit.co/active_storage/sfx/2834/2834-preview.mp3 |
+| `rain-splashing.mp3` | Rain splashing (V6) | https://assets.mixkit.co/active_storage/sfx/1264/1264-preview.mp3 |
+| `gentle-sea-wave.mp3` | Gentle sea wave (V6) | https://assets.mixkit.co/active_storage/sfx/1204/1204-preview.mp3 |
+| `writing-on-stone.mp3` | Writing on a stone (V6) | https://assets.mixkit.co/active_storage/sfx/3195/3195-preview.mp3 |
+| `ticking-counter.mp3` | Ticking counter (V6) | https://assets.mixkit.co/active_storage/sfx/1053/1053-preview.mp3 |
+| `wind-swoosh-cinematic.mp3` | Cinematic wind swoosh (V6) | https://assets.mixkit.co/active_storage/sfx/1471/1471-preview.mp3 |

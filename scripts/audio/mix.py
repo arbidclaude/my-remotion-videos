@@ -1,6 +1,7 @@
 """Synthesised SFX + music edit + master for the premium OPLA cuts.
 
-usage: python3 -I scripts/audio/mix.py src/v1/timeline.json public/audio/mix-v1.wav
+usage: python3 -I scripts/audio/mix.py src/v1/timeline.json public/audio/mix-v1.wav [public/audio/mix-v1-nobgm.wav]
+  (the optional third path gets the same SFX at the same level with no music)
 
 timeline.json:
   duration: seconds
@@ -263,7 +264,7 @@ def load_music(path):
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
 
 
-def main(tl_path, out_path):
+def main(tl_path, out_path, nobgm_path=None):
     tl = json.load(open(tl_path))
     dur = tl["duration"]
     N = int(dur * SR)
@@ -327,18 +328,29 @@ def main(tl_path, out_path):
             d = 0.55 + 0.45 * k
             duck[st : st + e] = np.minimum(duck[st : st + e], d)
     mix = mus * duck[:, None] + sfx
-    # glue: gentle high-shelf air + soft clip limiter
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    # loudness normalise to ~-14 LUFS (integrated)
-    try:
-        import pyloudnorm as pyln
+    gain = master(mix, out_path)
+    if nobgm_path:
+        # same SFX at the same level, no music: for a version the user scores themselves
+        master(sfx.copy(), nobgm_path, gain=gain)
 
-        meter = pyln.Meter(SR)
-        lufs = meter.integrated_loudness(mix)
-        mix *= 10 ** ((TARGET_LUFS - lufs) / 20)
-        print("LUFS before", round(lufs, 2))
-    except Exception as ex:  # noqa
-        print("no pyloudnorm", ex)
+
+def master(mix, out_path, gain=None):
+    """glue + loudness normalise (or apply a given gain) + soft-knee limiter, write 16-bit WAV"""
+    # glue: soft clip
+    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
+    if gain is None:
+        # loudness normalise to TARGET_LUFS (integrated)
+        gain = 1.0
+        try:
+            import pyloudnorm as pyln
+
+            meter = pyln.Meter(SR)
+            lufs = meter.integrated_loudness(mix)
+            gain = 10 ** ((TARGET_LUFS - lufs) / 20)
+            print("LUFS before", round(lufs, 2))
+        except Exception as ex:  # noqa
+            print("no pyloudnorm", ex)
+    mix = mix * gain
     # soft-knee limiter: keep sample peaks under -5 dBFS so the AAC true peak stays below -4 dBFS
     ceil = 10 ** (-5 / 20)
     a = np.abs(mix)
@@ -353,8 +365,9 @@ def main(tl_path, out_path):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
-    print("wrote", out_path, dur, "s")
+    print("wrote", out_path, round(len(pcm) / SR, 3), "s")
+    return gain
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
