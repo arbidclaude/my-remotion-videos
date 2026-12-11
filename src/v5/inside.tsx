@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { MONO, SANS, SERIF, SERIF_TEXT } from "../premium/fonts";
 import { FilmLook, Kinetic } from "../premium/components";
 import { clamp, easeInExpo, easeInOut, easeOut, easeOutBack, easeOutExpo, lerp, mixColor, prog, rand } from "../premium/lib";
@@ -15,7 +15,8 @@ const CY = 1010;
 /* ------------------------------------------------------------------ */
 const Room: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
-    <AbsoluteFill style={{ background: "radial-gradient(75% 55% at 50% 53%, #2A190F 0%, #1A120D 55%, #120C09 100%)" }} />
+    {/* dithered glow + vignette (scripts/v5_room.py): no 8-bit banding on the dark gradient */}
+    <Img src={staticFile("fx/v5-room.png")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />
     <AbsoluteFill
       style={{
         backgroundImage: "radial-gradient(circle, rgba(255,214,180,0.10) 1.7px, transparent 2.3px)",
@@ -763,6 +764,6 @@ export const Interior: React.FC<{ t: number }> = ({ t }) => (
     <Prediction t={t} />
     <Captions t={t} />
     <SimplifiedTag t={t} />
-    <FilmLook grain={0.07} vignette={0.22} />
+    <FilmLook grain={0.05} vignette={0} />
   </AbsoluteFill>
 );
