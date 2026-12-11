@@ -67,7 +67,12 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - general dev-workflow packs (Superpowers, Spec Kit, SuperClaude, gstack, Task Master)
   - Claude Mem (this file does the job, with no background service)
   - Caveman
-- **Maybe, not yet checked:** Taste (art-direction rules) and Context7 (up-to-date docs).
+- **Added Dec 11:** the `cinetic` skill (launch-film director and Remotion kit with a library of finished moves). Tested with a small film: install, sheet, preview render and `check` all work here.
+- **Checked and skipped Dec 10–11:**
+  - Taste: websites only, and it adds a Stop hook.
+  - Context7: needs blocked hosts and an API key; unblocking remotion.dev did the job instead.
+  - motionmaxxing: GSAP/HTML runtime, and its taste rules ban moves Saad likes.
+- **Later, maybe:** reanimate (clone a reference move frame by frame; needs Bun and blocked downloads) and WhisperX (captions for real footage; its models download from blocked Hugging Face).
 - **Already available as plugins:** Humanizer, Frontend Design and the marketing skills (useful for captions and hooks).
 
 ## Audio rules
