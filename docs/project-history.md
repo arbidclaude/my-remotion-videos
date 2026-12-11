@@ -22,6 +22,7 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 
 - All four OPLA entries were posted, and that project is finished.
 - Final MP4s live on the `videos` branch.
+- **Branches:** all work was merged into `main` on Dec 11 ([PR #1](https://github.com/arbidclaude/my-remotion-videos/pull/1)). New sessions can start from `main`.
 - The critique rounds are logged in `docs/critique-log.md`.
 
 ## Open idea list (next video, not started)
@@ -95,6 +96,6 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
     - `commons.wikimedia.org`, `upload.wikimedia.org` and `api.openverse.org`. Wikimedia and Openverse rate-limit anonymous bursts (429), so space out requests.
     - `coverr.co` (free video).
     - `images-api.nasa.gov`, `images-assets.nasa.gov`. The `www.pexels.com` website itself refuses bots (403), so use direct file links from Saad, or images and videos hosts.
-- **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files, such as `main`, which holds only a README.
+- **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files.
 - YouTube is blocked, so download videos to Drive first.
 - Render with the headless-shell browser path given in CLAUDE.md.
