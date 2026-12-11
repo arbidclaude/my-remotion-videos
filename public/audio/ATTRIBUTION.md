@@ -8,3 +8,4 @@ All tracks are from Mixkit (Mixkit Stock Music Free License: free for commercial
 | `finding-myself.mp3` | Finding Myself | Michael Ramir C. | https://assets.mixkit.co/music/993/993.mp3 | V2-GetThe60 |
 | `sounds-good.mp3` | Sounds Good | Michael Ramir C. | https://assets.mixkit.co/music/1077/1077.mp3 | V3-OnRepeat (re-cut by `scripts/audio/v3_bed.py`) |
 | `sweet-september.mp3` | Sweet September | Arulo | https://assets.mixkit.co/music/282/282.mp3 | V4-StudyTips |
+| `brainiac.mp3` | Brainiac | Alejandro Magaña (A. M.) | https://assets.mixkit.co/music/167/167.mp3 | V5-HowClaudeWorks (from 10.231 s, a downbeat) |

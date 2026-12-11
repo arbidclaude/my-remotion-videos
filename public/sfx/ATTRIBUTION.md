@@ -30,3 +30,4 @@ All files from Mixkit (Mixkit Sound Effects Free License — free for commercial
 | `vinyl-stop.mp3` | Vinyl stop fast scratch | https://assets.mixkit.co/active_storage/sfx/704/704-preview.mp3 |
 | `vinyl-scratch-back.mp3` | Vinyl forward and back scratch | https://assets.mixkit.co/active_storage/sfx/705/705-preview.mp3 |
 | `vinyl-scratch-small.mp3` | Vinyl record small scratch | https://assets.mixkit.co/active_storage/sfx/710/710-preview.mp3 |
+| `keyboard-typing-full.mp3` | Mixkit SFX Free License | Laptop keyboard typing (V5; trimmed to keyboard-typing.mp3 by fetch-assets.sh) · https://assets.mixkit.co/active_storage/sfx/1386/1386-preview.mp3 |

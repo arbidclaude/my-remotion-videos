@@ -76,6 +76,12 @@ Two vertical films were rebuilt from scratch in Remotion from client cuts (`publ
 - **Stills for review:** `node scripts/stills.mjs <compId> <outDir> <seconds…>`.
 - **Rendering:** pass `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`, because remotion.media is not reachable from the cloud container.
 
+## V5 "How Claude works" (`src/v5/`)
+- **Files:** `theme.ts` holds colours, the beat grid (`P`, `BAR`, `beat()`, `bar()`), the story times `T` and measured text widths. `chat.tsx` is the Claude-style chat, the spark and the camera zoom; `inside.tsx` is the six inside scenes; `V5.tsx` adds the iris between them, motion blur and audio.
+- **Timing:** every scene change sits on a bar of Mixkit "Brainiac" (track starts at 10.231 s, a downbeat), so story time = video time, with no warp. Sound cues in `src/v5/timeline.json` are offset by each sample's measured attack, so the hits land within about one frame.
+- **Safe zone:** the chat input stops at x = 990 so the send button stays clear of Instagram's right-hand icon column.
+- **Look:** the chat and spark are our own drawings in the Claude style, not the official logo or a pixel copy of the app.
+
 ## Project memory
 Start every new session by reading `docs/project-history.md` (people, preferences, delivered films, open ideas, tooling decisions).
 

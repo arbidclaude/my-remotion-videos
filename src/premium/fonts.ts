@@ -28,3 +28,7 @@ loadFont({ family: "Roboto Flex", weight: "100 1000", stretch: "25% 151%", url: 
 
 export const SANS_VAR = "'Inter Variable', sans-serif";
 export const FLEX = "'Roboto Flex', sans-serif";
+
+// Regular serif for chat-style answers (SIL OFL, see public/fonts/Newsreader-OFL.txt).
+loadFont({ family: "Newsreader", weight: "200 800", url: staticFile("fonts/newsreader-variable-latin-wght.woff2"), format: "woff2" });
+export const SERIF_TEXT = "Newsreader, Georgia, serif";

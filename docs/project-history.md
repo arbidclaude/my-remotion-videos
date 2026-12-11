@@ -19,6 +19,7 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 | `V2-GetThe60` | Saad, OPLA 2026 | Game HUD, then one score chart through 8 chapters to 59/60, ending "Now you go get the 60." | 54 s, seamless loop |
 | `V3-OnRepeat` | Arbid, OPLA 2026 | Vinyl record: hobbies hijack STUDY, headaches warp the record, comeback, side B "P3 in 3 out of 4 subjects", ending on a gold-record award frame | 54.5 s, Mixkit "Sounds Good" |
 | `V4-StudyTips` | Saad, OPLA 2026 | "5 Study Tips Nobody Tells You": AI explains (it doesn't answer), try before checking, spaced review 1/3/7 days, teach it out loud, start earlier | 48.5 s, Mixkit "Sweet September" |
+| `V5-HowClaudeWorks` | Saad | A Claude-style chat (white screen, an orange line opens the input, "can you help me with my maths homework?" is typed and sent). Then a zoom through the thinking spark into a dark room inside Claude: tokens, numbers, meaning cloud, attention ring and layer dive, training pages with helpful/honest/harmless, next-word odds. Then back out as the answer streams in, and "Not magic. Maths." | 37.65 s, Mixkit "Brainiac" (118 BPM, starts at 10.231 s so every scene change sits on a bar line) |
 
 - All four OPLA entries were posted, and that project is finished.
 - Final MP4s live on the `videos` branch.
