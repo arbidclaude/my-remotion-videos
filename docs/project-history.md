@@ -25,13 +25,13 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 
 - All four OPLA entries were posted, and that project is finished.
 - Final MP4s live on the `videos` branch.
-- **Branches:** all work was merged into `main` on Dec 11 ([PR #1](https://github.com/arbidclaude/my-remotion-videos/pull/1)). New sessions can start from `main`.
+- **Branches:** work up to Dec 11 was merged into `main` ([PR #1](https://github.com/arbidclaude/my-remotion-videos/pull/1)). V5 and V6 live on `claude/adoring-thompson-3ux97m` and are **not in `main` yet**: Saad hasn't answered whether to merge them.
 - The critique rounds are logged in `docs/critique-log.md`.
 
 ## Open idea list (next video, not started)
 Saad asked for something "spicy, kinetic and really cool looking", a faceless motion-design piece. The proposed ideas:
 1. **OVERCLOCK** (recommended):
-   - **Look:** near-black with a dot grid and the Cyber Lime palette.
+   - **Look:** near-black and the Cyber Lime palette (no dot grid, per the Dec 12 rule).
    - **Opening:** a typing cursor blows up into a giant glowing word.
    - **Middle:**
      - words slam in on the beat with a glow sweep and shockwave rings
@@ -49,6 +49,15 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
 - Which idea?
 - What words or name go on screen?
 - Vertical or horizontal?
+
+## Raylight and the Gemini concept ad (in progress, Dec 12)
+- **Raylight** (raylight.app) is Saad's browser motion-design editor, connected as a custom connector (`https://api.raylight.app/mcp`). Claude edits Saad's live editor tab, so the tab must be open. Its preview renders (`render_stills`) timed out once and froze the tab, so only render previews when the tab is responsive. Our Remotion films can't be moved into Raylight automatically.
+- **Concept ads:** spec ads for real brands (Gemini, Claude, ChatGPT, Apple-style) are fine with the real name and logo, as the Drive references do. Use clean official logo files (svgl.app), show only real features, and put "Concept ad, not affiliated with ..." in the caption. **No "Concept ad by Saad" on screen.**
+- **Gemini ad "One prompt. Every format."** is being built in Raylight project "Raylight 2.0", in the comp **"Gemini Concept"** (a vertical 1080x1920 duplicate of the template; the template comp itself is untouched). About 25 s, 7 shots: hook question ("What if one prompt could make anything?"), the Gemini sparkle opening into a prompt pill, "Plan a 3-day trip to Tokyo" typed and sent, a gradient burst, "One prompt to [plan / map / budget / picture]" with a card for each, a 3D cloud of result cards the camera flies through, then the end card "One prompt. Every format." with the Gemini mark. Black background with soft Gemini-coloured light near content, Gemini blue #4285F4, purple #9B72CB, pink #D96570.
+
+## Other ideas proposed but not made
+- Topic list (Dec 11): 0.999... = 1, speedrun your homework, one word in 10 styles, what happens when you press Send, Earth's history as 24 hours, how fast you're really moving, colour has a sound.
+- Saad's personal-story ideas (Proof, Breathe, 5:00 AM, The 60th Mark, Dear Next Year's Me) were dropped: he wanted topics without his story.
 
 ## Future project types Saad mentioned
 - Kinetic typography pieces.
@@ -77,6 +86,7 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
   - Taste: websites only, and it adds a Stop hook.
   - Context7: needs blocked hosts and an API key; unblocking remotion.dev did the job instead.
   - motionmaxxing: GSAP/HTML runtime, and its taste rules ban moves Saad likes.
+- **Connectors (Dec 12):** Exa (web search) and Raylight are connected. Composio's account has no credits.
 - **Later, maybe:** reanimate (clone a reference move frame by frame; needs Bun and blocked downloads) and WhisperX (captions for real footage; its models download from blocked Hugging Face).
 - **Already available as plugins:** Humanizer, Frontend Design and the marketing skills (useful for captions and hooks).
 - **video-shotcraft plugin (used for V6, Dec 11):** shot-recipe cards with exact demo sources, beat-sync method, a Mixkit SFX library and an independent-review checklist. Notes for this environment:
