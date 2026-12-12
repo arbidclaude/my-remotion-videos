@@ -15,7 +15,7 @@ FPS = 30
 # sample -> seconds from file start to the point we align ("on" onset / "hit" main transient)
 ATTACK = {
     "clock-knob-spin": {"on": 0.105},
-    "clock-tick-single": {"on": 0.12},
+    "tick-click": {"on": 0.004},  # one click cut from Mixkit "Clock ticker single" (fetch-assets.sh)
     "gear-lock-metallic": {"on": 0.04, "hit": 0.20},
     "bass-hit-short": {"on": 0.065},
     "impact-epic-trailer": {"on": 0.17, "hit": 0.70},
@@ -49,7 +49,11 @@ def lock_frame(beat):
 CUES = []
 
 
+BOOST = 7  # review: effects sat 10-30 dB under the music; the master still normalises to -16 LUFS
+
+
 def cue(beat, name, gain, pan=0.0, max_dur=None, align="on", at_seconds=None):
+    gain = gain + BOOST
     t = at_seconds if at_seconds is not None else beat * BEAT
     off = 0.0 if align == "end" else ATTACK[name][align]
     c = [round(t - off, 4), "@" + name, gain, pan]
@@ -64,15 +68,15 @@ def spin(start, first_lock, final_gain=-22, base=-24, hook=False):
     for i in range(4 if not hook else 3):
         b = first_lock + 0.5 * i
         g = (base - i) if i < 3 else final_gain
-        cue(b, "clock-tick-single", g + (4 if hook else 0), (-0.15, 0.15)[i % 2], at_seconds=lock_frame(b))
+        cue(b, "tick-click", g + (4 if hook else 0), (-0.15, 0.15)[i % 2], at_seconds=lock_frame(b))
 
 
 # ---------------- hook + 01 Roman sea concrete ----------------
 spin(0.9, 2.5, hook=True)
 cue(4, "bass-hit-short", -8)  # slam 1: the year locks on 50 BC
 cue(4, "gear-lock-metallic", -12, align="hit")
-cue(5.6, "writing-on-stone", -24, -0.2)  # the harbour starts drawing
-cue(6, "gentle-sea-wave", -24, -0.5, 4.8)
+cue(6.6, "writing-on-stone", -24, -0.2)  # the harbour starts drawing
+cue(7, "gentle-sea-wave", -24, -0.5, 4.8)
 cue(8, "water-splash", -17, -0.45, align="hit")  # wave hits the wall
 cue(10.4, "gentle-sea-wave", -26, -0.5, 4.8)
 cue(12, "water-splash", -19, -0.45, align="hit")
@@ -91,7 +95,7 @@ for b, start, first in [(28, 27.25, 29.25), (40, 39.25, 41.25), (52, 51.25, 53.2
 cue(28.05, "writing-on-stone", -25, 0.15)
 cue(31.5, "rain-splashing", -16, 0.0, 3.0)  # rain for 1,600 years
 cue(32, "ticking-counter", -24, 0.25, 2.45)  # the year counter runs 400 -> 2026
-cue(37, "clock-tick-single", -19, 0.2, at_seconds=lock_frame(37))
+cue(37, "tick-click", -19, 0.2, at_seconds=lock_frame(37))
 
 # ---------------- 03 Persian ice house ----------------
 cue(42, "ice-into-glass", -14, 0.0)  # "Ice."
@@ -116,11 +120,12 @@ cue(75.5, "sparkle-touch", -20, 0.3, align="hit")  # eclipse predicted
 cue(80.15, "air-woosh-quick", -22, 0.0, align="hit")  # the five fly in
 cue(88, "cc0/riser.ogg", -17, 0.0, align="end")
 cue(88, "impact-epic-trailer", -6, 0.0, align="hit")  # slam 3: "Just genius."
+cue(88, "bass-hit-short", -8, 0.0)  # its low thump lands on the frame (the trailer body peaks 0.3 s later)
 cue(88.6, "sparkle-wand", -18, 0.0)
 for i in range(5):  # chips 1-5 light up, quieter each time
     b = 90.5 + 0.5 * i
-    cue(b, "clock-tick-single", -21 - i, (-0.4, -0.2, 0.0, 0.2, 0.4)[i])
-cue(94.6, "transition-soft", -22, 0.0, align="hit")  # back to the big counter (loop)
+    cue(b, "tick-click", -21 - i, (-0.4, -0.2, 0.0, 0.2, 0.4)[i])
+cue(94.8, "transition-soft", -22, 0.0, align="hit")  # back to the big counter (loop)
 
 CUES.sort(key=lambda c: c[0])
 tl = {
@@ -134,6 +139,7 @@ tl = {
         "xfade": 0.05,
     },
     "sfx": CUES,
+    "duck": ["@impact-epic-trailer", "@gear-lock-metallic", "@bass-hit-short"],
 }
 json.dump(tl, open("src/v6/timeline.json", "w"), indent=1)
 print(len(CUES), "cues")

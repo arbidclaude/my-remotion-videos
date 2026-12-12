@@ -19,5 +19,7 @@ grep -E '^\| `[a-z0-9-]+\.mp3` \|' public/sfx/ATTRIBUTION.md | while IFS= read -
 done
 # V5 typing: the densest 2.4 s of Mixkit keyboard #1386
 [ -s public/sfx/keyboard-typing.mp3 ] || ffmpeg -v error -y -ss 13.5 -t 2.4 -i public/sfx/keyboard-typing-full.mp3 -af "afade=t=in:d=0.02,afade=t=out:st=2.1:d=0.3" -c:a libmp3lame -q:a 2 public/sfx/keyboard-typing.mp3
+# V6 lock tick: one click (the loudest, at 0.664 s) of Mixkit "Clock ticker single" #1061
+[ -s public/sfx/tick-click.mp3 ] || ffmpeg -v error -y -ss 0.664 -t 0.06 -i public/sfx/clock-tick-single.mp3 -af "afade=t=out:st=0.035:d=0.025" -c:a libmp3lame -q:a 2 public/sfx/tick-click.mp3
 [ -s public/audio/v3-bed.wav ] || python3 -I scripts/audio/v3_bed.py public/audio/sounds-good.mp3 public/audio/v3-bed.wav
 echo "assets ready; now run: python3 -I scripts/audio/mix.py src/v1/timeline.json public/audio/mix-v1.wav (and v2-v6; V6 also writes the no-music mix: ... src/v6/timeline.json public/audio/mix-v6.wav public/audio/mix-v6-nobgm.wav)"

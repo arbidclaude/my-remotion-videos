@@ -12,16 +12,16 @@ export { V6_DURATION, V6_FRAMES } from "./theme";
 // motion-blur windows [from, to, samples] (seconds): only where things move fast
 const BLUR_WINDOWS = [
   [B(0.15), B(4.1), 4], // the hook counter spins back to 50 BC
-  [B(5.4), B(5.4) + F(21), 6], // big counter demotes to the HUD
+  [B(6.6), B(6.6) + F(21), 6], // big counter demotes to the HUD
   ...BOUNDARIES.map((b) => [B(b) - F(13), B(b) + F(12), 8]), // dark-tunnel seams + counter spins
   [B(16), B(16) + F(15), 6], // the loupe focuses
   [B(32), B(37), 4], // 400 AD -> 2026 time-lapse
-  [B(59.25), B(61.1), 10], // push into the glass
+  [B(59.25), B(61.1), 24], // push into the glass
   [B(67.4), B(67.4) + F(20), 6], // layers burst apart
   [B(72) - F(19), B(72) + F(3), 8], // layers snap together
   [B(80.1), B(80.1) + F(28), 6], // the five fly in
-  [B(88) - F(8), B(88) + F(3), 8], // "Just genius." crash zoom
-  [B(94.3), B(94.3) + F(21), 6], // counter returns to the centre (loop)
+  [B(88) - F(8), B(88) + F(3), 16], // "Just genius." crash zoom
+  [B(94.5), B(94.5) + F(21), 6], // counter returns to the centre (loop)
 ];
 
 /** camera kicks: slams 1 and 3 (slam 2 is the assembly shake inside the mechanism scene) */
@@ -53,7 +53,7 @@ const V6Scene: React.FC = () => {
         <SceneCam t={t} from={SHOTS.concrete.from} to={SHOTS.concrete.to} push={0.03}>
           <ConcreteScene t={t} />
         </SceneCam>
-        <SceneCam t={t} from={SHOTS.pillar.from} to={SHOTS.pillar.to}>
+        <SceneCam t={t} from={SHOTS.pillar.from} to={SHOTS.pillar.to} origin="470px 380px">
           <PillarScene t={t} />
         </SceneCam>
         <SceneCam t={t} from={SHOTS.icehouse.from} to={SHOTS.icehouse.to}>

@@ -277,37 +277,37 @@ const Lens: React.FC<{ t: number }> = ({ t }) => {
 };
 
 export const ConcreteScene: React.FC<{ t: number }> = ({ t }) => {
-  if (t < B(5.5)) return null;
+  if (t < B(6.5)) return null;
   const sea2 = waveD(70, faceX(770) - 2, 770, 5, 92, t * 2.0 + 1);
   const sea3 = waveD(70, faceX(850) - 2, 850, 4, 70, t * 1.6 + 2);
   return (
     <AbsoluteFill>
       <Sheet>
         {/* seabed + hatch */}
-        <P d="M 70 1080 L 1000 1080" p={drawP(t, 5.6)} w={2.5} />
+        <P d="M 70 1080 L 1000 1080" p={drawP(t, 6.6)} w={2.5} />
         {Array.from({ length: 31 }).map((_, i) => (
-          <P key={i} d={`M ${76 + i * 30} 1084 l -12 16`} p={drawP(t, 5.8 + i * 0.012, 10)} w={1.3} o={0.5} />
+          <P key={i} d={`M ${76 + i * 30} 1084 l -12 16`} p={drawP(t, 6.8 + i * 0.012, 10)} w={1.3} o={0.5} />
         ))}
         {/* sea */}
-        <P d={seaSurface(t)} p={drawP(t, 5.9)} w={2.6} c={C.pale} />
-        <P d={sea2} p={drawP(t, 6.1)} w={1.6} c={C.pale} o={0.5} />
-        <P d={sea3} p={drawP(t, 6.3)} w={1.3} c={C.pale} o={0.35} />
+        <P d={seaSurface(t)} p={drawP(t, 6.9)} w={2.6} c={C.pale} />
+        <P d={sea2} p={drawP(t, 7.1)} w={1.6} c={C.pale} o={0.5} />
+        <P d={sea3} p={drawP(t, 7.3)} w={1.3} c={C.pale} o={0.35} />
         {/* the breakwater: Roman marine concrete */}
-        <P d={polyD(BLOCK)} p={drawP(t, 6.2, 34)} w={3.2} fill={C.ink} fo={0.6} />
+        <P d={polyD(BLOCK)} p={drawP(t, 7.2, 34)} w={3.2} fill={C.ink} fo={0.6} />
         {[700, 850, 980].map((y, i) => (
-          <P key={y} d={`M ${faceX(y) + 6} ${y} L ${900 - (40 * (1080 - y)) / 525 - 6} ${y}`} p={drawP(t, 6.9 + i * 0.1, 22)} w={1.2} o={0.35} />
+          <P key={y} d={`M ${faceX(y) + 6} ${y} L ${900 - (40 * (1080 - y)) / 525 - 6} ${y}`} p={drawP(t, 7.9 + i * 0.1, 22)} w={1.2} o={0.35} />
         ))}
         {AGG.map((g, i) => (
-          <P key={i} d={g.d} p={drawP(t, 7.0 + g.order * 0.9, 18)} w={1.8} c={C.gold} fill={C.bronze} fo={0.45} />
+          <P key={i} d={g.d} p={drawP(t, 8.0 + g.order * 0.9, 18)} w={1.8} c={C.gold} fill={C.bronze} fo={0.45} />
         ))}
         {CLASTS.map((c, i) => (
-          <P key={i} d={circleD(c.x, c.y, c.r)} p={drawP(t, 7.3 + hash(i + 120) * 0.9, 10)} w={1.4} c={C.pale} fill={C.pale} fo={0.35} />
+          <P key={i} d={circleD(c.x, c.y, c.r)} p={drawP(t, 8.3 + hash(i + 120) * 0.9, 10)} w={1.4} c={C.pale} fill={C.pale} fo={0.35} />
         ))}
         <Splash t={t} />
       </Sheet>
       <Label t={t} at={9} out={15.5} tx={560} ty={600} x={520} y={470} align="right" lines={["VOLCANIC ASH + LIME", "+ SEAWATER"]} />
       <Lens t={t} />
-      <Label t={t} at={19.5} out={26.5} tx={608} ty={866} x={520} y={1136} align="right" lines={["AL-TOBERMORITE", "CRYSTALS"]} />
+      <Label t={t} at={19.5} out={26.5} tx={608} ty={866} x={520} y={1136} align="right" lines={["NEW CRYSTALS", "FILL THE CRACKS"]} />
     </AbsoluteFill>
   );
 };
@@ -407,7 +407,7 @@ export const PillarScene: React.FC<{ t: number }> = ({ t }) => {
             );
           })}
       </Sheet>
-      <Label t={t} at={30.2} out={39} tx={338} ty={738} x={312} y={738} align="right" lines={["7.2 M TALL"]} />
+      <Label t={t} at={30.2} out={39} tx={338} ty={738} x={326} y={738} align="right" lines={["7.2 M TALL", "1.1 M BELOW", "GROUND"]} />
       <Label t={t} at={31.3} out={39} tx={762} ty={905} x={740} y={822} align="right" lines={["ORDINARY", "IRON"]} />
       <Label t={t} at={33.9} out={39} tx={505} ty={640} x={578} y={560} lines={["SELF-FORMING", "PROTECTIVE LAYER"]} />
     </AbsoluteFill>
@@ -466,7 +466,7 @@ const Thermo: React.FC<{ t: number; x: number; top: number; h: number; at: numbe
           y={top + h - (h - 14) * lvl + 10}
           textAnchor="end"
           fontFamily={MONO}
-          fontSize={30}
+          fontSize={32}
           fontWeight={500}
           fill={hot ? C.heat : C.ice}
           opacity={clamp01(lvl / Math.max(0.01, fill) * 1.5)}
@@ -552,7 +552,7 @@ export const IceHouseScene: React.FC<{ t: number }> = ({ t }) => {
           );
         })}
         {/* cool air sinks into the pit */}
-        {[505, 575].map((x, i) => {
+        {[470, 515].map((x, i) => {
           const d = drawP(t, 46 + i * 0.2, 18);
           return (
             <P key={x} d={`M ${x} 640 C ${x - 12} 720, ${x + 12} 820, ${x} 950 M ${x} 950 l -10 -14 M ${x} 950 l 10 -14`} p={d} w={2} c={C.ice} o={0.85} />

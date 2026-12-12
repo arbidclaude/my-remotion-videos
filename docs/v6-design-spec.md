@@ -91,9 +91,10 @@ by `scripts/audio/v6_cues.py` (no raw frame numbers), aligned on each sample's m
 Mixkit "Epical Drums 04" (Grigoriy Nuzhny, orchestral hybrid), free licence, fetched by
 `scripts/audio/fetch-assets.sh`. Fitted grid 125.003 BPM (librosa beat track + least-squares line fit, residual
 max 12.8 ms, mean 3.5 ms; 0.5×/1×/2× candidates compared in `src/v6/beat_data.json`). The edit starts at
-music beat 52 (24.986 s, a downbeat) so the three strongest kick/snare hits of the track fall on the slams:
-b4 → 26.91 s, b72 → 59.55 s (the track's strongest hit, after a two-bar breakdown under the exploded view),
-b88 → 67.23 s. Music −3 dB under SFX; master −16 LUFS, true peak < −4 dBTP.
+music beat 52 (24.986 s, a downbeat) so the slams sit on strong downbeat hits: b4 → 26.91 s, b72 → 59.55 s
+(the track's strongest hit, after a two-bar breakdown under the exploded view), b88 → 67.23 s. Effects are
+gained so the SFX-only stem sits about 4.5 LU under the full mix, and the slams duck the music
+(`duck` list in the timeline); master −16 LUFS, true peak < −4 dBTP.
 
 ## 8. Sound (real recordings only)
 
@@ -129,5 +130,15 @@ Diagrams are simplified illustrations (crystal shapes, gear counts in the drawin
 | "Roman harbours have lasted 2,000 years." | dropped | It repeated the hook's "2,000 years old" (rule F2: no repeated information). |
 | "Seawater grows crystals inside it." | "Roman concrete grows crystals in seawater." | After the "modern concrete" line, "it" was ambiguous. |
 | "Modern concrete in seawater needs repairs…" | "Modern concrete in the sea needs repairs…" | Fits the line width (899 px → under the 880 px safe width). |
+| "Made with nanotechnology, 1,600 years ago." | "Made with nanoparticles, over 1,600 years ago." | The Romans did not engineer it knowingly, and c. 350 AD is about 1,680 years ago (review). |
+| Loupe label "Al-tobermorite crystals" | "New crystals fill the cracks" | Crack sealing is shown by the 2023 lime-clast study (calcite); Al-tobermorite is the seawater-grown reinforcement. |
 | 03 "No electricity." | "No fridge." | The ending says "No electricity. No chips."; a repeated tagline is cut (rule F2). |
 | Counter years | 50 BC, 400 AD, 400 BC, 350 AD, 100 BC (each with "c.") | Dates rounded honestly to each invention's century. |
+
+## 11. Measurement record (sound-design §4.6, music-beat-sync §5)
+
+- **Render pipeline:** Remotion 4.0.546, pre-mixed 48 kHz WAV (`mix.py`) → AAC 320 kb/s in MP4, delivery re-encode with audio copied.
+- **Output audio offset:** 0 samples (normalised cross-correlation of the rendered track against `mix-v6.wav`, correlation 1.000), so `OUTPUT_AUDIO_OFFSET_SEC = 0`. Measured Dec 11 on `out/qa/v6-r2.mp4` and confirmed by the independent review on the final render.
+- **Beat re-test on the rendered audio:** 125.007 BPM; the five seams and three slams fall within 0.8 frames of the measured beats.
+- **Sample attack offsets** (start of file to the aligned point), measured with 5 ms envelopes: `tick-click` 0.004 s (a single click cut from Mixkit #1061, whose original file is an 11-click burst); `impact-epic-trailer` transient 0.70 s (its low body peaks about 0.30 s later, so a `bass-hit-short` lands on the frame too); whoosh peaks (`whoosh-swirl` 1.97 s, `air-woosh-quick` 0.239 s, `air-woosh-deep` 0.49 s); the rest are in `scripts/audio/v6_cues.py` (`ATTACK`).
+- **Independent review (Dec 12):** fixed after it: the hard-edged nanoparticle wash, stepped blur on the push into the glass and the "Just genius." crash zoom (10 → 24 and 8 → 16 samples), text sizes (labels and tags 32 px, closing prompt 58 px, "COMMENT 1–5" 40 px, larger chips), a longer closing hold, the hook year standing still 29f before it moves, single-click ticks, louder effects with ducking, the "0°C" label clear of the arrows, the pillar clear of the tag, the gear label moved out of 3D, and the copy changes in section 10. Not changed: projected shadows in the exploded view and an orbit on the mechanism (Q7); the odometer card's 45f post-lock stillness (29f, so the hook keeps moving).

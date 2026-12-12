@@ -168,16 +168,24 @@ export const CupScene: React.FC<{ t: number }> = ({ t }) => {
       </AbsoluteFill>
       {/* inside the glass: gold and silver nanoparticles */}
       {nanoO > 0 && (
-        <AbsoluteFill
-          style={{
-            opacity: nanoO,
-            transform: `scale(${nanoS})`,
-            transformOrigin: "540px 800px",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
-            maskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
-          }}
-        >
-          <AbsoluteFill style={{ background: "#3A0D09", opacity: 0.55 }} />
+        <AbsoluteFill style={{ opacity: nanoO }}>
+          {/* the glass wash is full-frame and never scaled, so no edge can show */}
+          <AbsoluteFill
+            style={{
+              background: "#3A0D09",
+              opacity: 0.55,
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
+              maskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
+            }}
+          />
+          <AbsoluteFill
+            style={{
+              transform: `scale(${nanoS})`,
+              transformOrigin: "540px 800px",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
+              maskImage: "linear-gradient(to bottom, transparent 330px, #000 500px)",
+            }}
+          >
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, filter: "drop-shadow(0 0 10px rgba(255,200,140,0.55))" }}>
             {PARTICLES.map((p, i) => (
               <circle key={i} cx={p.x} cy={p.y} r={p.r} fill={p.gold ? C.goldHi : "#EDEAE2"} opacity={p.o} />
@@ -185,6 +193,7 @@ export const CupScene: React.FC<{ t: number }> = ({ t }) => {
             <circle cx={HERO_P[0]} cy={HERO_P[1]} r={13} fill={C.goldHi} />
             <circle cx={HERO_P[0] - 34} cy={HERO_P[1] + 26} r={10} fill="#EDEAE2" />
           </svg>
+          </AbsoluteFill>
           <Label t={t} at={60.2} out={63.2} tx={HERO_P[0]} ty={HERO_P[1]} x={600} y={580} align="right" lines={["GOLD + SILVER PARTICLES", "50–100 NM"]} />
         </AbsoluteFill>
       )}
@@ -378,14 +387,13 @@ export const MechanismScene: React.FC<{ t: number }> = ({ t }) => {
               }}
             >
               <Sheet glow={0.9}>{content(L.key)}</Sheet>
-              {L.key === "train" && (
-                <Label t={t} at={68.6} out={71.4} tx={395} ty={600} x={170} y={470} align="left" lines={["30+ BRONZE", "GEARS"]} />
-              )}
+
             </div>
           );
         })}
       </div>
       {/* the 2D label once the mechanism faces us again */}
+      <Label t={t} at={68.4} out={71.2} tx={448} ty={660} x={110} y={455} align="left" size={36} lines={["30+ BRONZE", "GEARS"]} />
       <Label t={t} at={76.1} out={79} tx={ECL_X} ty={ECL_Y} x={700} y={470} lines={["PREDICTS", "ECLIPSES"]} />
     </AbsoluteFill>
   );
@@ -456,12 +464,12 @@ const Icon: React.FC<{ i: number }> = ({ i }) => {
   );
 };
 
-const CAP_END_1: Cap = { at: 84, out: 94.25, lines: ["No electricity. No chips."] };
-const CAP_END_3: Cap = { at: 90, out: 94.25, lines: ["Which one shocked you most?"] };
+const CAP_END_1: Cap = { at: 84, out: 94.5, lines: ["No electricity. No chips."] };
+const CAP_END_3: Cap = { at: 89.5, out: 94.5, lines: ["Which one shocked you most?"] };
 
 export const EndingScene: React.FC<{ t: number }> = ({ t }) => {
   const f = t * FPS;
-  const out = seg(t, B(94.25), B(94.25) + F(12), E.inCubic);
+  const out = seg(t, B(94.5), B(94.5) + F(12), E.inCubic);
   // crash-zoom of "Just genius." landing on b88 (halation-bloom demo timing)
   const IMPACT = beatF(88);
   const zIn = lerp(2.4, 0.94, E.inQuad(clamp01((f - (IMPACT - 7)) / 7)));
@@ -507,8 +515,8 @@ export const EndingScene: React.FC<{ t: number }> = ({ t }) => {
                 <Icon i={i} />
               </g>
               <g transform={`translate(85 206) scale(${pop})`}>
-                <circle r={21} fill={chipOn > 0 ? C.goldHi : "none"} fillOpacity={chipOn} stroke={C.goldHi} strokeWidth={2} />
-                <text y={9} textAnchor="middle" fontFamily={MONO} fontWeight={500} fontSize={26} fill={chipOn > 0.5 ? C.stone : C.goldHi}>
+                <circle r={27} fill={chipOn > 0 ? C.goldHi : "none"} fillOpacity={chipOn} stroke={C.goldHi} strokeWidth={2} />
+                <text y={12} textAnchor="middle" fontFamily={MONO} fontWeight={500} fontSize={34} fill={chipOn > 0.5 ? C.stone : C.goldHi}>
                   {i + 1}
                 </text>
               </g>
@@ -554,9 +562,9 @@ export const EndingScene: React.FC<{ t: number }> = ({ t }) => {
           </div>
         </>
       )}
-      <Caption t={t} cap={CAP_END_3} top={1336} size={54} />
+      <Caption t={t} cap={CAP_END_3} top={1330} size={58} />
       {(() => {
-        const p = seg(t, B(91.2), B(91.2) + F(14), E.outCubic);
+        const p = seg(t, B(90.8), B(90.8) + F(14), E.outCubic);
         if (p <= 0) return null;
         return (
           <div
@@ -564,11 +572,11 @@ export const EndingScene: React.FC<{ t: number }> = ({ t }) => {
               position: "absolute",
               left: 0,
               width: 1080,
-              top: 1414,
+              top: 1404,
               textAlign: "center",
               fontFamily: MONO,
               fontWeight: 500,
-              fontSize: 30,
+              fontSize: 40,
               letterSpacing: "0.16em",
               color: C.gold,
               opacity: p,

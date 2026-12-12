@@ -204,7 +204,7 @@ export const Label: React.FC<{
   align?: "left" | "right";
   size?: number;
   color?: string;
-}> = ({ t, at, out = 999, tx, ty, x, y, lines, align = "left", size = 30, color = C.pale }) => {
+}> = ({ t, at, out = 999, tx, ty, x, y, lines, align = "left", size = 32, color = C.pale }) => {
   const a = B(at);
   const dot = seg(t, a, a + F(6), E.outCubic);
   const line = seg(t, a + F(2), a + F(14), E.draw);
@@ -258,8 +258,7 @@ export const Label: React.FC<{
 };
 
 /* ---------------- blur-slide captions ---------------- */
-const GAP_F = 3.5;
-const WIN_F = 20;
+const WIN_F = 18;
 export const Caption: React.FC<{ t: number; cap: Cap; top?: number; size?: number; color?: string }> = ({
   t,
   cap,
@@ -270,6 +269,8 @@ export const Caption: React.FC<{ t: number; cap: Cap; top?: number; size?: numbe
   const gone = seg(t, B(cap.out), B(cap.out) + F(8), E.inCubic);
   if (t < B(cap.at) - 0.01 || gone >= 1) return null;
   let k = 0;
+  const nWords = cap.lines.join(" ").split(" ").length;
+  const GAP_F = nWords > 8 ? 2.2 : 3; // blur-slide: tighter stagger above 8 words
   const startOf = (idx: number) => {
     if (!cap.phrases) return B(cap.at) + F(idx * GAP_F);
     let ph = cap.phrases[0];
@@ -563,7 +564,7 @@ export const Tag: React.FC<{ t: number }> = ({ t }) => (
             textAlign: "center",
             fontFamily: MONO,
             fontWeight: 500,
-            fontSize: 30,
+            fontSize: 32,
             letterSpacing: "0.12em",
             color: C.gold,
             opacity: p * (1 - q) * 0.92,

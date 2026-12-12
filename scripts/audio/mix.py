@@ -291,6 +291,7 @@ def main(tl_path, out_path, nobgm_path=None):
 
     sfx = np.zeros((N, 2))
     duck = np.ones(N)
+    ducks = set(tl.get("duck", []))  # extra sample names that duck the music (e.g. "@impact-epic-trailer")
     cache = {}
     warp = tl.get("warp")
     for cue in tl["sfx"]:
@@ -322,7 +323,7 @@ def main(tl_path, out_path, nobgm_path=None):
         R = np.sin((pan + 1) * np.pi / 4)
         sfx[st : st + e, 0] += s[:e] * g * L * 1.414
         sfx[st : st + e, 1] += s[:e] * g * R * 1.414
-        if name in ("impact", "heartbeat"):
+        if name in ("impact", "heartbeat") or name in ducks:
             d = np.ones(e)
             k = np.minimum(1, np.arange(e) / (0.6 * SR))
             d = 0.55 + 0.45 * k

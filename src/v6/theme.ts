@@ -4,7 +4,7 @@
 /* counter and the SFX cues are all written in beats from here.        */
 /*                                                                      */
 /* Music: Mixkit "Epical Drums 04" (Grigoriy Nuzhny, orchestral        */
-/* hybrid), 125.00 BPM, fitted grid in src/v6/beat_data.json. Video    */
+/* hybrid), 125.00 BPM, fitted grid in src/v6/beat_data.json; measurement record in docs/v6-design-spec.md. Video    */
 /* beat 0 = music beat 52 (24.986 s, a downbeat), so the three biggest */
 /* drum hits of the track land on the three slams: b4 counter lock     */
 /* (music 26.91 s), b72 gears assemble (59.55 s, the strongest hit),   */
@@ -13,7 +13,7 @@
 export const FPS = 30;
 export const BEAT = 0.4799897; // seconds per beat (fitted, residual max 12.8 ms)
 export const MUSIC_START = 24.98638; // music-file time at video 0
-export const OUTPUT_AUDIO_OFFSET_SEC = 0; // measured on the render (see docs/project-history.md)
+export const OUTPUT_AUDIO_OFFSET_SEC = 0; // measured on the render: 0 samples (docs/v6-design-spec.md, section 11)
 export const beatT = (n: number) => OUTPUT_AUDIO_OFFSET_SEC + n * BEAT; // beat -> seconds
 export const beatF = (n: number) => Math.round(beatT(n) * FPS); // beat -> frame
 export const V6_BEATS = 96;
@@ -69,17 +69,17 @@ export const MOVES: (SpinMove | OdoMove)[] = [
   { kind: "spin", start: 79.25, firstLock: 81.25, to: { y: 2026, era: "AD", circa: false }, dir: 1 },
 ];
 /** Big counter (hook) -> HUD label and back (title-demote-to-label: one 20f inOut-cubic tween). */
-export const DEMOTE_AT = 5.4; // beats; the hook year locks at b4 and stands for > 18f first
-export const PROMOTE_AT = 94.3; // back to the big centred counter for a seamless loop
+export const DEMOTE_AT = 6.6; // beats; the hook year locks at b4 and stands for > 18f first
+export const PROMOTE_AT = 94.5; // back to the big centred counter for a seamless loop
 
 /** Chapter tags under the HUD counter. */
 export const TAGS: { at: number; out: number; text: string }[] = [
-  { at: 6.2, out: 26.9, text: "01 · ROMAN SEA CONCRETE" },
+  { at: 7.4, out: 26.9, text: "01 · ROMAN SEA CONCRETE" },
   { at: 28.6, out: 38.9, text: "02 · THE IRON PILLAR OF DELHI" },
   { at: 40.6, out: 50.9, text: "03 · PERSIAN ICE HOUSE (YAKHCHAL)" },
   { at: 52.6, out: 62.9, text: "04 · THE LYCURGUS CUP" },
   { at: 64.6, out: 78.9, text: "05 · THE ANTIKYTHERA MECHANISM" },
-  { at: 82.9, out: 94.2, text: "TODAY" },
+  { at: 82.9, out: 94.4, text: "TODAY" },
 ];
 
 /* ---------------- captions (blur-slide), in beats ---------------- */
@@ -104,7 +104,7 @@ export const CAPS: Cap[] = [
   },
   { at: 47, out: 50.6, lines: ["No *fridge.*"] },
   { at: 54, out: 58.75, lines: ["Glass that changes *colour.*"] },
-  { at: 59, out: 62.6, lines: ["Made with *nanotechnology,*", "1,600 years ago."] },
+  { at: 59, out: 62.6, lines: ["Made with *nanoparticles,*", "over 1,600 years ago."] },
   { at: 66, out: 73.5, lines: ["A 2,000-year-old *computer.*"] },
   { at: 74, out: 78.6, lines: ["Nothing like it for", "over *1,000* years."] },
 ];

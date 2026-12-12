@@ -18,446 +18,457 @@
   [
    0.327,
    "@clock-knob-spin",
-   -20,
+   -13,
    0.0
   ],
   [
-   1.08,
-   "@clock-tick-single",
-   -20,
+   1.196,
+   "@tick-click",
+   -13,
    -0.15
   ],
   [
-   1.3133,
-   "@clock-tick-single",
-   -21,
+   1.4293,
+   "@tick-click",
+   -14,
    0.15
   ],
   [
-   1.5467,
-   "@clock-tick-single",
-   -22,
+   1.6627,
+   "@tick-click",
+   -15,
    -0.15
   ],
   [
    1.72,
    "@gear-lock-metallic",
-   -12,
+   -5,
    0.0
   ],
   [
    1.855,
    "@bass-hit-short",
-   -8,
+   -1,
    0.0
   ],
   [
-   2.5379,
+   3.0179,
    "@writing-on-stone",
-   -24,
+   -17,
    -0.2
   ],
   [
-   2.5999,
+   3.0799,
    "@gentle-sea-wave",
-   -24,
+   -17,
    -0.5,
    4.8
   ],
   [
    3.4299,
    "@water-splash",
-   -17,
+   -10,
    -0.45
   ],
   [
    4.7119,
    "@gentle-sea-wave",
-   -26,
+   -19,
    -0.5,
    4.8
   ],
   [
    5.3499,
    "@water-splash",
-   -19,
+   -12,
    -0.45
   ],
   [
    7.5368,
    "@air-woosh-quick",
-   -20,
+   -13,
    0.1
   ],
   [
    8.1798,
    "@chime-crystal",
-   -18,
+   -11,
    0.15
   ],
   [
    9.1898,
    "@water-splash",
-   -24,
+   -17,
    -0.45
   ],
   [
    10.2058,
    "@sparkle-touch",
-   -20,
+   -13,
    0.15
   ],
   [
    11.1098,
    "@water-splash",
-   -24,
+   -17,
    -0.45
   ],
   [
    11.4697,
    "@whoosh-swirl",
-   -16,
+   -9,
    0.0
   ],
   [
    12.9747,
    "@clock-knob-spin",
-   -23,
+   -16,
    0.0
   ],
   [
    13.3137,
    "@writing-on-stone",
-   -25,
+   -18,
    0.15
   ],
   [
-   13.9133,
-   "@clock-tick-single",
-   -24,
+   14.0293,
+   "@tick-click",
+   -17,
    -0.15
   ],
   [
-   14.1467,
-   "@clock-tick-single",
-   -25,
+   14.2627,
+   "@tick-click",
+   -18,
    0.15
   ],
   [
-   14.4133,
-   "@clock-tick-single",
-   -26,
+   14.5293,
+   "@tick-click",
+   -19,
    -0.15
   ],
   [
-   14.6467,
-   "@clock-tick-single",
-   -22,
+   14.7627,
+   "@tick-click",
+   -15,
    0.15
   ],
   [
    14.9847,
    "@rain-splashing",
-   -16,
+   -9,
    0.0,
    3.0
   ],
   [
    15.2897,
    "@ticking-counter",
-   -24,
+   -17,
    0.25,
    2.45
   ],
   [
    17.2296,
    "@whoosh-swirl",
-   -16,
+   -9,
    0.0
   ],
   [
-   17.6467,
-   "@clock-tick-single",
-   -19,
+   17.7627,
+   "@tick-click",
+   -12,
    0.2
   ],
   [
    18.7346,
    "@clock-knob-spin",
-   -23,
+   -16,
    0.0
   ],
   [
-   19.68,
-   "@clock-tick-single",
-   -24,
+   19.796,
+   "@tick-click",
+   -17,
    -0.15
   ],
   [
-   19.9133,
-   "@clock-tick-single",
-   -25,
+   20.0293,
+   "@tick-click",
+   -18,
    0.15
   ],
   [
    20.1446,
    "@ice-into-glass",
-   -14,
+   -7,
    0.0
   ],
   [
-   20.1467,
-   "@clock-tick-single",
-   -26,
+   20.2627,
+   "@tick-click",
+   -19,
    -0.15
   ],
   [
-   20.4133,
-   "@clock-tick-single",
-   -22,
+   20.5293,
+   "@tick-click",
+   -15,
    0.15
   ],
   [
    20.6096,
    "@sand-swish",
-   -17,
+   -10,
    -0.3
   ],
   [
    20.8775,
    "@wind-swoosh-cinematic",
-   -17,
+   -10,
    0.35
   ],
   [
    22.9895,
    "@whoosh-swirl",
-   -16,
+   -9,
    0.0
   ],
   [
    24.4945,
    "@clock-knob-spin",
-   -23,
+   -16,
    0.0
   ],
   [
-   25.4467,
-   "@clock-tick-single",
-   -24,
+   25.5627,
+   "@tick-click",
+   -17,
    -0.15
-  ],
-  [
-   25.68,
-   "@clock-tick-single",
-   -25,
-   0.15
   ],
   [
    25.7174,
    "@wine-glass-clink",
-   -15,
+   -8,
    0.0
   ],
   [
-   25.9133,
-   "@clock-tick-single",
-   -26,
+   25.796,
+   "@tick-click",
+   -18,
+   0.15
+  ],
+  [
+   26.0293,
+   "@tick-click",
+   -19,
    -0.15
   ],
   [
    26.0454,
    "@light-aura",
-   -19,
+   -12,
    -0.2,
    3.6
   ],
   [
-   26.1467,
-   "@clock-tick-single",
-   -22,
+   26.2627,
+   "@tick-click",
+   -15,
    0.15
   ],
   [
    28.3574,
    "@air-woosh-deep",
-   -18,
+   -11,
    0.0
   ],
   [
    28.7493,
    "@whoosh-swirl",
-   -16,
+   -9,
    0.0
   ],
   [
    28.7574,
    "@sparkle-touch",
-   -22,
+   -15,
    0.2
   ],
   [
    30.2543,
    "@clock-knob-spin",
-   -23,
+   -16,
    0.0
   ],
   [
    30.5933,
    "@writing-on-stone",
-   -25,
+   -18,
    0.0
   ],
   [
-   31.2133,
-   "@clock-tick-single",
-   -24,
+   31.3293,
+   "@tick-click",
+   -17,
    -0.15
   ],
   [
-   31.4467,
-   "@clock-tick-single",
-   -25,
+   31.5627,
+   "@tick-click",
+   -18,
    0.15
   ],
   [
-   31.68,
-   "@clock-tick-single",
-   -26,
+   31.796,
+   "@tick-click",
+   -19,
    -0.15
   ],
   [
-   31.9133,
-   "@clock-tick-single",
-   -22,
+   32.0293,
+   "@tick-click",
+   -15,
    0.15
   ],
   [
    32.3363,
    "@clockwork-mechanism",
-   -13,
+   -6,
    0.0
   ],
   [
    34.3593,
    "@gear-lock-metallic",
-   -8,
+   -1,
    0.0
   ],
   [
    34.4943,
    "@bass-hit-short",
-   -10,
+   -3,
    0.0
   ],
   [
    34.7293,
    "@ticking-counter",
-   -24,
+   -17,
    0.15,
    2.8
   ],
   [
    35.7652,
    "@sparkle-touch",
-   -20,
+   -13,
    0.3
   ],
   [
    36.4292,
    "@whoosh-swirl",
-   -16,
+   -9,
    0.0
   ],
   [
    37.9342,
    "@clock-knob-spin",
-   -23,
+   -16,
    0.0
   ],
   [
    38.2322,
    "@air-woosh-quick",
-   -22,
+   -15,
    0.0
   ],
   [
-   38.88,
-   "@clock-tick-single",
-   -24,
+   38.996,
+   "@tick-click",
+   -17,
    -0.15
   ],
   [
-   39.1133,
-   "@clock-tick-single",
-   -25,
+   39.2293,
+   "@tick-click",
+   -18,
    0.15
   ],
   [
-   39.3467,
-   "@clock-tick-single",
-   -26,
+   39.4627,
+   "@tick-click",
+   -19,
    -0.15
   ],
   [
-   39.6133,
-   "@clock-tick-single",
-   -22,
+   39.7293,
+   "@tick-click",
+   -15,
    0.15
   ],
   [
    41.5391,
    "@impact-epic-trailer",
-   -6,
+   1,
+   0.0
+  ],
+  [
+   42.1741,
+   "@bass-hit-short",
+   -1,
    0.0
   ],
   [
    42.2391,
    "@cc0/riser.ogg",
-   -17,
+   -10,
    0.0
   ],
   [
    42.4671,
    "@sparkle-wand",
-   -18,
+   -11,
    0.0
   ],
   [
-   43.3191,
-   "@clock-tick-single",
-   -21,
+   43.4351,
+   "@tick-click",
+   -14,
    -0.4
   ],
   [
-   43.5591,
-   "@clock-tick-single",
-   -22,
+   43.6751,
+   "@tick-click",
+   -15,
    -0.2
   ],
   [
-   43.7991,
-   "@clock-tick-single",
-   -23,
+   43.9151,
+   "@tick-click",
+   -16,
    0.0
   ],
   [
-   44.0391,
-   "@clock-tick-single",
-   -24,
+   44.1551,
+   "@tick-click",
+   -17,
    0.2
   ],
   [
-   44.279,
-   "@clock-tick-single",
-   -25,
+   44.395,
+   "@tick-click",
+   -18,
    0.4
   ],
   [
-   44.953,
+   45.049,
    "@transition-soft",
-   -22,
+   -15,
    0.0
   ]
+ ],
+ "duck": [
+  "@impact-epic-trailer",
+  "@gear-lock-metallic",
+  "@bass-hit-short"
  ]
 }
