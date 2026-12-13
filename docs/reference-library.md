@@ -86,3 +86,8 @@ In Remotion: a white base word, plus a copy behind it blurred at 3 radii (e.g. 6
 ## Other Drive videos (not references)
 - 10-qZek5Gp05bkTwBtW_U_Nrd4AKMJUq_: Saad's client cut v1
 - 1idG-PBkd5QzgTojlnxm7d4I9qbd6Mag_: Saad's client cut v2
+
+## Batch 8 (Dec 13)
+| Drive ID | What it is | Borrow |
+|---|---|---|
+| 1nZlLLR_4eyA32FwgZrU24hyvl5_4uR4M | Gemini concept by a motion designer (16:9, 60 fps, 14.6 s) | big aurora light leak behind "**Everything** starts with one question" (key word in gradient), a glossy 3D prismatic sparkle that tumbles in with a cursor, a prompt bar seen in **3D perspective** with "Hi [name], Ready when you are.", the camera sliding past it while the prompt types, a dot that opens the answer, a streamed reply with **3D image tiles** flying into a row, the sparkle spinning in 3D into the wordmark. Depth, perspective and light make it feel premium, not flat. |
