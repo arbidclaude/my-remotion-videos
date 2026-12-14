@@ -50,3 +50,7 @@ All files from Mixkit (Mixkit Sound Effects Free License — free for commercial
 | `writing-on-stone.mp3` | Writing on a stone (V6) | https://assets.mixkit.co/active_storage/sfx/3195/3195-preview.mp3 |
 | `ticking-counter.mp3` | Ticking counter (V6) | https://assets.mixkit.co/active_storage/sfx/1053/1053-preview.mp3 |
 | `wind-swoosh-cinematic.mp3` | Cinematic wind swoosh (V6) | https://assets.mixkit.co/active_storage/sfx/1471/1471-preview.mp3 |
+| `glass-plate-slide.mp3` | Glass plate slide (V7) | https://assets.mixkit.co/active_storage/sfx/1527/1527-preview.mp3 |
+| `switch-tap.mp3` | On or off light switch tap (V7) | https://assets.mixkit.co/active_storage/sfx/2585/2585-preview.mp3 |
+| `ui-select-click.mp3` | Select click (V7) | https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3 |
+| `sweep-short.mp3` | Short transition sweep (V7) | https://assets.mixkit.co/active_storage/sfx/175/175-preview.mp3 |

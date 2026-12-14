@@ -14,7 +14,7 @@ const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-
 const chromiumOptions = process.env.REMOTION_GL ? { gl: process.env.REMOTION_GL } : {};
 const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
 for (const s of times) {
-  const frame = Math.min(composition.durationInFrames - 1, Math.round(parseFloat(s) * 30));
+  const frame = Math.min(composition.durationInFrames - 1, Math.round(parseFloat(s) * composition.fps));
   await renderStill({ serveUrl, composition, frame, output: path.join(outDir, `${id}-${Number(s).toFixed(2).padStart(6, "0")}.jpg`), imageFormat: "jpeg", scale: Number(process.env.STILL_SCALE ?? 0.4), browserExecutable, chromiumOptions });
 }
 console.log("done");

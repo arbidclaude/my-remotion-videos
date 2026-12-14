@@ -11,6 +11,7 @@ get https://assets.mixkit.co/music/1077/1077.mp3 public/audio/sounds-good.mp3
 get https://assets.mixkit.co/music/282/282.mp3 public/audio/sweet-september.mp3
 get https://assets.mixkit.co/music/167/167.mp3 public/audio/brainiac.mp3
 get https://assets.mixkit.co/music/679/679.mp3 public/audio/epical-drums-04.mp3
+get https://assets.mixkit.co/music/623/623.mp3 public/audio/deep-urban.mp3
 # each row: | `name.mp3` | licence | [description · ]https://url |
 grep -E '^\| `[a-z0-9-]+\.mp3` \|' public/sfx/ATTRIBUTION.md | while IFS= read -r row; do
   f=$(echo "$row" | grep -oE '`[a-z0-9-]+\.mp3`' | head -1 | tr -d '`')

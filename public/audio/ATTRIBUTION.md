@@ -10,3 +10,4 @@ All tracks are from Mixkit (Mixkit Stock Music Free License: free for commercial
 | `sweet-september.mp3` | Sweet September | Arulo | https://assets.mixkit.co/music/282/282.mp3 | V4-StudyTips |
 | `brainiac.mp3` | Brainiac | Alejandro Magaña (A. M.) | https://assets.mixkit.co/music/167/167.mp3 | V5-HowClaudeWorks (from 10.231 s, a downbeat) |
 | `epical-drums-04.mp3` | Epical Drums 04 | Grigoriy Nuzhny | https://assets.mixkit.co/music/679/679.mp3 | V6-BuiltDifferent (from 24.986 s, music beat 52, a downbeat) |
+| `deep-urban.mp3` | Deep Urban | Eugenio Mininni | https://assets.mixkit.co/music/623/623.mp3 | V7-ThinkItThrough (from 11.33 s, so the kick at 15.43 s lands on the send click) |
