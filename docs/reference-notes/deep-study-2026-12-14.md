@@ -331,3 +331,16 @@ Drive IDs: 1fwUq398B7MkSrLBTQHXnva7Dsij2TjMo (T1, 38.8 s), 1xZbNHESOyRrgD-0rd2LH
 5. **Send = explosion of layers**: the result arrives as a stack of 3D panels peeling past the camera.
 6. **Quiet ending**: short white lines, blur-in per word, long holds, logo last. Text never competes with the light.
 7. **Weaknesses**: generic stock-app content (US$246 cards), and T1's long wide editor shot is murky. Keep content specific to the story.
+
+# "13 animation principles" explainer (Dec 14, Drive 1MC60HG6VaQi2O8Si6BvfKY15HRW6wXUg, 75 s, 720x1280)
+A teaching reel more than a style reference, but it is a checklist for our own motion quality.
+- Hook: real photo of a signpost; the words "Ever / Wondered / Why?" are ON the signs (type placed in a photo), the sign swings into a tablet frame.
+- Middle set on a green cutting-mat grid: a tablet shows "Smooth & Professional" vs "Bad Animation", blue chip label tilting in; "Objects / Notes. / Assets. / Moving on a screen!" with paper notes and a folder dropping in.
+- Big condensed lime "The Difference" with glow; a real hand fans purple playing cards, one card flips up: "13 Animation Principles"; "Every Motion Designer Should Understand".
+- Each principle is a retro Windows 3.1 "File Manager" window over a sky-and-cabin photo, with a black-and-white demo inside: Timing & Spacing (ball at 24/30/60 fps), Anticipation (wheel winds back), Ease In & Out (curves under moving dots), Squash & Stretch, Follow Through (wobbling block), Arcs (ghosted trail), Staging (one dot grows while the rest grey out), Straight Ahead vs Pose to Pose, Secondary Action, Slow In & Slow Out, Exaggeration, Solid Form (rotating 3D box), Appeal.
+- Transitions: each window blurs out and the next slides up (same move every time, which gets repetitive over 13 beats).
+- End: cards fan back, "Now it's your turn / Put this Principles into Motion!" with a lime neon swoosh.
+- Use for us: (1) a quality checklist: anticipation before big moves, follow-through/overshoot after, arcs not straight lines, staging (grey out everything but the hero), secondary action; (2) type placed physically INTO a photo; (3) a retro-OS window as a framing device.
+
+# earnedits.com (checked Dec 14)
+A paid marketplace of After Effects project files (.aep) in 7 styles: mo-graph, SaaS & UI, retro, storytelling, viral, VOX, AI + AE. Host is blocked here and the files need After Effects, so it is not usable from this cloud setup. Worth it later only if Saad installs After Effects on his own computer; their "SaaS & UI" and "Mo-graph" packs would be the relevant ones. Their pitch "deliver them as your own work" means buying templates; our films stay original code.
