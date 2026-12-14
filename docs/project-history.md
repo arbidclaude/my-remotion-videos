@@ -30,8 +30,9 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 - The critique rounds are logged in `docs/critique-log.md`.
 
 
-### V7 "Think it through" (Claude concept ad), in progress Dec 14
+### V7 "Think it through" (Claude concept ad), delivered Dec 14 (videos branch: V7-ThinkItThrough.mp4, 28 s)
 - `src/v7/` (theme.ts, V7.tsx, logo.ts, timeline.json), comp `V7-ThinkItThrough`, 1080x1920 at 60 fps, 26 s.
+- Independent review applied (readable hook, punch-through on the drop, thread behind thoughts, holds, varied ticks). Saad has not yet picked between the 3 music previews; Hazy After Hours is a quick swap (~121 BPM), Silent Descent needs re-timing.
 - Dark warm glass, Claude orange #D97757, official logo paths from svgl (public/brand/). No end line: ends on the logo.
 - Beats: macro typing of the prompt, send on the music drop, burst of thoughts flown through, one orange thread lights the useful ones, thread straightens into a spine, 5 day cards (ticked on beats), follow-up "make it about plants" retypes Day 1 and grows a chart on Day 4, cards fold into the spine, last point opens into the spark, wordmark, light ribbon.
 - Music: Mixkit "Deep Urban" (#623, 123.65 BPM fitted), placed from 11.33 s so its kick (15.43 s) lands on the send click. Alternatives sent to Saad: Hazy After Hours (#132), Silent Descent (#614).
