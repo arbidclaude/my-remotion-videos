@@ -299,3 +299,35 @@
 - Star leads into the greeting + tilted prompt bar; prompt typed; the star zips off leaving a rainbow streak; answer line with image tiles that fly in from 3D and line up as thumbnails.
 - Star grows large, spins, settles above the wordmark.
 - Weakness: 3 s cursor-only hold at the start.
+
+# Raylight templates (Dec 14, clean 1280x720 exports, 30 fps)
+Drive IDs: 1fwUq398B7MkSrLBTQHXnva7Dsij2TjMo (T1, 38.8 s), 1xZbNHESOyRrgD-0rd2LHy6eRPJzmVIzB (T2, 44.6 s). Both: black ground, one electric blue, Manrope-style sans, no dot grid.
+
+## T1 "Code to canvas and back"
+- Logo builds from scattered blue bar fragments that fly together into the R, then blooms with soft blue glow; glow settles, logo shrinks.
+- Extreme close-up of an app's toolbar, tilted in 3D, edge rim-lit with a blue light line; the menu word cycles Motion > Create > Audio > Design (vertical slot swap) while the camera drifts.
+- Rack to the "Import" button corner; a cursor clicks it; the panel fills with code, which morphs into the rendered "Suggested for you" UI (code -> UI cross-dissolve inside one frame).
+- A prompt pill, very close and tilted, types "Do tablet and mobile for this"; camera pushes onto the send arrow, a big cursor clicks it.
+- Phone mockup rises out of an editor canvas; red/blue collaborator cursor tags (Chealsea, Agent) move over it (multiplayer cursors).
+- Wide tilted shot of the whole editor with coloured timeline bars; caption "Code to canvas and back / 3x faster & cheaper than Figma" (two lines, second grey).
+- A landing page assembles; "Design your product. Make its launch video." with a coloured selection cursor sitting INSIDE the word; the camera pulls back to reveal a wall of page frames (canvas zoom-out).
+- "Made in Raylight" blur-in; the R mark over a single soft blue light curve sweeping from top-right (one sculpted light shape, not a gradient).
+
+## T2 "Build a launch video for my social app"
+- R logo starts big and dark, shrinks while lighting up (scale-down + glow-up).
+- Macro camera on a glass prompt box: the text "Build a launch video for my social app" types in HUGE, the camera slides along with the caret, then pulls back so the box sits normal size; cursor clicks send, the box flashes bright cyan from the left (light sweep = sent).
+- The send launches a STACK of translucent UI layers (stock card, chart card, logs) fanning upward in 3D like sheets; camera sinks down through them (layer peel).
+- Phone appears inside an editor viewport, then fills the frame tilted with a red name cursor tag on it.
+- A glowing keyframe timeline (pink/violet/blue/green bars) with a playhead scrubbing; the bars slide out left.
+- Light-ring transition: a glossy blue rim of a button sweeps in from the right in macro, the camera travels along its glass edge reading "Share", then pulls out; the button flashes white and settles as a small glowing "Share" button (macro -> object).
+- Template gallery cards (Liquid Glass, Dark and cinematic, Readable, SaaS in the sky) swap thumbnails in place.
+- Closing lines, one per beat, each "blur-in left to right": "Every frame." / "Answers to you." / "And your agents." / "Made in Raylight." over a slowly rotating sculpted blue light ribbon; ends on the R mark.
+
+## What the templates teach (they are the polish benchmark Saad wants)
+1. **Macro camera on UI.** Extreme close-ups of a tilted UI edge with a rim light, the camera gliding along it, then pulling out to reveal the whole object. This is what makes them look "filmed", not flat.
+2. **Glass + rim light material.** Every UI object is dark glass with a thin bright edge line and an inner glow; the light lives on the edges.
+3. **One sculpted light shape** at the end (a curved ribbon of light that slowly turns), never a flat gradient.
+4. **The prompt is shot like a hero product**: huge type, caret-following camera, light sweep on send.
+5. **Send = explosion of layers**: the result arrives as a stack of 3D panels peeling past the camera.
+6. **Quiet ending**: short white lines, blur-in per word, long holds, logo last. Text never competes with the light.
+7. **Weaknesses**: generic stock-app content (US$246 cards), and T1's long wide editor shot is murky. Keep content specific to the story.
