@@ -127,7 +127,6 @@ const typed = (t: number) => {
   while (i + 1 < TIMES.length && TIMES[i + 1] <= t) i++;
   return i < 0 ? { li: 0, ci: 0, n: 0 } : { ...SEQ[i], n: i + 1 };
 };
-const LINE2_AT = TIMES[PROMPT_LINES[0].length];
 
 // prompt box geometry (world, centred on the origin)
 const BOX_W = 900;
@@ -169,6 +168,9 @@ const FRAGS: Frag[] = [
   { text: "baking soda", kind: "serif", p: [-360, 700, -3150] },
   { text: "start tmrw", kind: "mono", p: [360, -760, -3400] },
   { text: "too late?", kind: "serif", p: [-470, -230, -3700] },
+  { text: "what do I even test?", kind: "sans", p: [250, -140, -1750] },
+  { text: "cardboard??", kind: "mono", p: [-230, 170, -2000] },
+  { text: "why did I wait", kind: "serif", p: [210, 230, -2200] },
   // the useful thoughts, gathered where the camera slows down
   { text: "due in 5 days", kind: "mono", p: [-250, -540, -4300], useful: 0 },
   { text: "what’s a hypothesis?", kind: "sans", p: [200, -270, -4480], useful: 1 },
@@ -208,19 +210,32 @@ const NS = 150;
 const THREAD: V3[] = new Array(NS + 1).fill(0).map((_, i) => catmull(THREAD_PTS, i / NS));
 const U_AT = USEFUL.map((_, k) => (k + 1) / (THREAD_PTS.length - 1));
 const threadHead = (t: number) => prog(t, T.thread, T.threadEnd, easeInOut);
+const U_IDX = U_AT.map((u) => Math.round(u * NS));
+// where sample i of the thread lands on the straight spine (screen y)
+const SPINE_KNOTS: [number, number][] = [[0, 400], ...U_IDX.map((i, k) => [i, 960 + (k - 2) * 198] as [number, number]), [NS, 1520]];
+const spineY = (i: number) => {
+  let j = 0;
+  while (j < SPINE_KNOTS.length - 2 && i > SPINE_KNOTS[j + 1][0]) j++;
+  const [a, ya] = SPINE_KNOTS[j];
+  const [c, yc] = SPINE_KNOTS[j + 1];
+  return lerp(ya, yc, (i - a) / (c - a));
+};
 
 /* ------------------------------------------------------------------ */
 /* Camera paths                                                        */
 /* ------------------------------------------------------------------ */
-const MACRO_D = P / 2.3;
+const MACRO_D = P / 2.1;
 const WIDE: Cam = { x: 10, y: 20, z: 0, d: P, yaw: -7, pitch: 7, roll: 0 };
 
+const MEDIUM: Cam = { x: -10, y: -28, z: 0, d: P / 1.12, yaw: -9, pitch: 7, roll: -0.4 };
 const promptCam = (t: number): Cam => {
   const c = caretSoft(t);
-  const drift = prog(t, 0, T.pull, easeInOut);
-  const macro: Cam = { x: c[0] + 110, y: c[1] + 6, z: 0, d: MACRO_D * (1 + 0.04 * drift), yaw: -17 + 5 * drift, pitch: 10 - 2 * drift, roll: -1.4 + drift };
-  const m = prog(t, T.pull, T.pullEnd, easeInOut);
-  const cam = lerpCam(macro, WIDE, m);
+  const drift = prog(t, 0, T.medium, easeInOut);
+  const macro: Cam = { x: c[0] + 110, y: c[1] + 6, z: 0, d: MACRO_D * (1 + 0.05 * drift), yaw: -17 + 3 * drift, pitch: 10 - 1 * drift, roll: -1.4 + 0.5 * drift };
+  const md = prog(t, T.mediumEnd, T.pull, easeInOut);
+  const medium: Cam = { ...MEDIUM, x: MEDIUM.x - 14 * md, d: MEDIUM.d * (1 + 0.025 * md), yaw: MEDIUM.yaw + 1.5 * md };
+  const cam1 = lerpCam(macro, medium, prog(t, T.medium, T.mediumEnd, easeInOut));
+  const cam = lerpCam(cam1, WIDE, prog(t, T.pull, T.pullEnd, easeInOut));
   // lean in on the send button just before the click, then a small recoil
   const lean = prog(t, CLICK - 0.42, CLICK - 0.02, easeInOut) * (1 - prog(t, CLICK, CLICK + 0.3, easeOut));
   cam.d *= 1 - 0.07 * lean;
@@ -231,10 +246,9 @@ const promptCam = (t: number): Cam => {
 
 const cloudCam = camKeys([
   [CLICK + 0.04, WIDE.x, WIDE.y, 0, P, WIDE.yaw, WIDE.pitch, 0],
-  [CLICK + 0.34, 10, 40, 170, P, -6, 9, 0],
-  [CLICK + 1.15, 0, -30, -1000, P, -2, 3, -2],
-  [CLICK + 2.4, 40, -10, -2250, P, 3, 1, 1.5],
-  [CLICK + 3.6, -30, 10, -3350, P, -2, 2, -1],
+  [CLICK + 0.66, 0, 0, -1750, P, -3, 5, -1],
+  [CLICK + 2.1, 40, -10, -2650, P, 3, 2, 1.5],
+  [CLICK + 3.4, -30, 10, -3450, P, -2, 2, -1],
   [T.thread, 0, 0, -3980, P, 0, 1, 0],
   [T.threadEnd, 0, 10, -4150, P, -1, 2, 0],
   [T.cardsWorld - 0.7, 0, 0, -4230, P, 0, 0, 0],
@@ -247,26 +261,33 @@ const CARD_X = SPINE_X + 70 + 390; // card centre: cards start 70 px right of th
 const CARD_W = 780;
 const CARD_H = 168;
 const cardY = (k: number) => (k - 2) * 198;
-const FOLLOW_Y = 700;
+const FOLLOW_Y = 640;
 
 const tickKeys: number[][] = [];
+const TICK_SHOT = [
+  { z: 1.42, yaw: -8, roll: 0, dx: 0 },
+  { z: 1.5, yaw: -3, roll: 1.2, dx: 14 },
+  { z: 1.36, yaw: -10, roll: -1, dx: -10 },
+  { z: 1.55, yaw: -4, roll: 0.6, dx: 10 },
+  { z: 1.44, yaw: -7, roll: -0.6, dx: 0 },
+];
 T.tick.forEach((tk, k) => {
   const y = cardY(k);
-  const yaw = k % 2 === 0 ? -9 : -5;
-  tickKeys.push([tk - 0.52, -130, k === 0 ? -250 : cardY(k - 1) + 8, 0, P / 1.62, yaw + 2, 4, 0]);
-  tickKeys.push([tk - 0.06, -140, y + 4, 0, P / 1.68, yaw, 5, 0]);
-  tickKeys.push([tk + 0.22, -136, y, 0, P / 1.66, yaw + 0.5, 5, 0]);
+  const sh = TICK_SHOT[k];
+  tickKeys.push([tk - 0.52, -60 + sh.dx, k === 0 ? -250 : cardY(k - 1) + 10, 0, P / (sh.z - 0.06), sh.yaw + 2, 4, sh.roll * 0.5]);
+  tickKeys.push([tk - 0.06, -62 + sh.dx, y + 4, 0, P / sh.z, sh.yaw, 5, sh.roll]);
+  tickKeys.push([tk + 0.22, -60 + sh.dx, y, 0, P / (sh.z + 0.02), sh.yaw + 0.5, 5, sh.roll]);
 });
 const cardCam = camKeys([
   [T.cardsWorld, 0, 0, 0, P, 0, 0, 0],
   ...tickKeys,
   [T.pullAll + 0.12, -60, 120, 0, P / 1.15, -4, 4, 0],
-  [T.pullAll + 0.6, CARD_X, 175, 0, P * 1.13, 0, 4, 0],
-  [T.followSend + 0.05, CARD_X, 185, 0, P * 1.12, 1, 4, 0],
-  [T.select - 0.05, CARD_X + 10, cardY(0) - 6, 0, P / 1.3, -3, 3, 0],
-  [T.retype + 0.78, CARD_X + 16, cardY(0), 0, P / 1.32, -2, 3, 0],
-  [T.chart - 0.04, CARD_X + 20, cardY(3), 0, P / 1.3, 2, 3, 0],
-  [T.chart + 0.5, CARD_X + 24, cardY(3), 0, P / 1.31, 2.5, 3, 0],
+  [T.pullAll + 0.6, CARD_X, 225, 0, P * 1.13, 0, 4, 0],
+  [T.dayPush, CARD_X, 215, 0, P * 1.11, 1, 4, 0],
+  [T.select - 0.08, CARD_X + 10, cardY(0) - 6, 0, P / 1.3, -3, 3, 0],
+  [T.chart - 0.42, CARD_X + 16, cardY(0), 0, P / 1.33, -2, 3, 0],
+  [T.chart - 0.02, CARD_X + 20, cardY(3), 0, P / 1.3, 2, 3, 0],
+  [T.chart + 0.6, CARD_X + 24, cardY(3), 0, P / 1.31, 2.5, 3, 0],
   [T.fold - 0.08, 0, 0, 0, P, 0, 0, 0],
   [T.fold + 0.35, 0, 0, 0, P, 0, 0, 0],
   [T.spark, SPINE_X, 0, 0, P, 0, 0, 0],
@@ -357,6 +378,12 @@ const PromptBox: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "absolute", right: 44, bottom: 34 }}>
         <SendButton t={t} at={CLICK} active={hasText} />
       </div>
+      <div style={{ position: "absolute", right: 134, bottom: 34, height: 68, display: "flex", alignItems: "center", gap: 10, opacity: 0.78 }}>
+        <svg width={30} height={30} viewBox="0 0 110 110">
+          <path d={SPARK_D} fill={C.orange} />
+        </svg>
+        <span style={{ fontFamily: SANS_VAR, fontWeight: 500, fontSize: 30, letterSpacing: "-0.01em", color: C.creamDim }}>Claude</span>
+      </div>
       {/* light sweep on send */}
       {sweep > 0 && sweep < 1 && (
         <div style={{ position: "absolute", inset: 0, borderRadius: 40, overflow: "hidden" }}>
@@ -397,13 +424,14 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
   const head = threadHead(t);
   const noiseFade = prog(t, T.thread + 0.9, T.threadEnd, easeInOut);
   const allFade = prog(t, T.straighten - 0.25, T.straighten + 0.35, easeInOut);
-  const boxGone = prog(t, CLICK + 0.1, CLICK + 0.95, easeInExpo);
+  const boxDepth = project(cam, [0, 0, 0]).depth;
+  const boxOn = boxDepth > 140;
   return (
     <World cam={cam}>
-      <Pool p={[0, 60, -500]} w={1700} h={1200} a={0.16 * (1 - boxGone)} />
+      <Pool p={[0, 60, -500]} w={1700} h={1200} a={0.16 * (1 - prog(t, CLICK, CLICK + 0.6))} />
       <Pool p={[0, 0, -4900]} w={2400} h={2600} a={0.12 * prog(t, CLICK + 2.5, T.thread + 0.5)} />
-      {boxGone < 1 && (
-        <Obj p={[0, lerp(0, 520, boxGone), lerp(0, -260, boxGone)]} rx={lerp(0, 68, boxGone)} style={{ opacity: 1 - prog(t, CLICK + 0.55, CLICK + 0.95) }}>
+      {boxOn && (
+        <Obj p={[0, 0, 0]} style={{ opacity: clamp((boxDepth - 140) / 260) }}>
           <PromptBox t={t} />
         </Obj>
       )}
@@ -411,7 +439,7 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
         FRAGS.map((f, k) => {
           const t0 = T.burst + k * 0.014;
           const e = easeOutExpo(clamp((t - t0) / 1.05));
-          const start: V3 = [(rand(k * 9 + 1) - 0.5) * 300, (rand(k * 9 + 2) - 0.5) * 160, -40];
+          const start: V3 = [(rand(k * 9 + 1) - 0.5) * 500, (rand(k * 9 + 2) - 0.5) * 220, -320];
           const p: V3 = [lerp(start[0], f.p[0], e), lerp(start[1], f.p[1], e), lerp(start[2], f.p[2], e)];
           const pr = project(cam, p);
           if (pr.depth < 90) return null;
@@ -434,7 +462,6 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
 };
 
 /* overlay: the light thread, then its straightening into the plan's spine */
-const SPINE_TOP = 960 - 560;
 const SPINE_LEN = 1120;
 const ThreadOverlay: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
   const head = threadHead(t);
@@ -445,7 +472,7 @@ const ThreadOverlay: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
   for (let i = 0; i <= nHead; i++) {
     const a = project(cam, THREAD[i]);
     const x = lerp(a.x, 120, q);
-    const y = lerp(a.y, SPINE_TOP + (SPINE_LEN * i) / NS, q);
+    const y = lerp(a.y, spineY(i), q);
     pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
   }
   const hp = pts[pts.length - 1].split(",").map(Number);
@@ -467,13 +494,12 @@ const ThreadOverlay: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
         {q < 1 && head < 1 && <circle cx={hp[0]} cy={hp[1]} r={13 * pulse} fill="#FFF1E8" filter="url(#tg2)" />}
       </svg>
       {/* the useful thoughts condense into dots that ride to their day */}
-      {USEFUL.map((f, k) => {
-        const a = project(cam, f.p);
-        const dq = prog(t, T.straighten + 0.05 * k, T.cardsWorld, easeInOut);
+      {USEFUL.map((_, k) => {
+        const a = project(cam, THREAD[U_IDX[k]]);
         const op = prog(t, T.straighten - 0.2, T.straighten + 0.1);
-        const x = lerp(a.x, 120, dq);
-        const y = lerp(a.y, 960 + cardY(k), dq);
-        const r = lerp(9, 8, dq);
+        const x = lerp(a.x, 120, q);
+        const y = lerp(a.y, spineY(U_IDX[k]), q);
+        const r = 8.5;
         return op > 0 ? <div key={k} style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: "#FFE3D2", opacity: op, boxShadow: `0 0 18px 6px rgba(217,119,87,0.75)` }} /> : null;
       })}
     </AbsoluteFill>
@@ -521,7 +547,7 @@ const DayCard: React.FC<{ t: number; k: number }> = ({ t, k }) => {
       sel = 0;
     }
   }
-  const rewritten = k === 0 && t >= T.retype + 0.78 ? prog(t, T.retype + 0.78, T.retype + 1.2, easeOut) : 0;
+  const rewritten = k === 0 ? Math.max(t >= T.retype + 0.78 ? prog(t, T.retype + 0.78, T.retype + 1.2, easeOut) : 0, t > T.followSend + 0.45 ? Math.exp(-(t - T.followSend - 0.45) * 3) * 0.9 : 0) : 0;
   return (
     <div style={{ width: CARD_W, height: CARD_H, position: "relative", ...glass(Math.max(checked * 0.75, rewritten), 30) }}>
       <div style={{ position: "absolute", left: 46, top: 30, fontFamily: MONO, fontWeight: 500, fontSize: 24, letterSpacing: "0.16em", color: C.orangeHi, opacity: 0.6 + 0.4 * checked }}>DAY {k + 1}</div>
@@ -536,7 +562,7 @@ const DayCard: React.FC<{ t: number; k: number }> = ({ t, k }) => {
 };
 
 const FollowBox: React.FC<{ t: number }> = ({ t }) => {
-  const n = Math.floor(clamp((t - T.followType) / 0.95) * FOLLOW.length);
+  const n = Math.floor(clamp((t - T.followType) / 0.75) * FOLLOW.length);
   const caretX = FOLLOW_X[n];
   const blink = n === FOLLOW.length ? (Math.floor(t * 2.4) % 2 === 0 ? 1 : 0.2) : 1;
   return (
@@ -551,7 +577,7 @@ const FollowBox: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const PlanScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
-  const contract = prog(t, T.fold + 0.32, T.spark - 0.02, easeInOut);
+  const contract = prog(t, T.fold + 0.5, T.spark - 0.02, easeInExpo);
   const spineLen = SPINE_LEN * (1 - contract);
   const pulseY = lerp(560, cardY(0), prog(t, T.followSend + 0.04, T.followSend + 0.5, easeInOut));
   const pulseOp = t > T.followSend && t < T.followSend + 0.62 ? Math.sin(Math.PI * prog(t, T.followSend, T.followSend + 0.62)) : 0;
@@ -608,15 +634,15 @@ const PlanScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
 /* ------------------------------------------------------------------ */
 /* Finale: the spine's last point opens into the Claude logo           */
 /* ------------------------------------------------------------------ */
-const WORD_SCALE = 760 / 512;
-const WORD_LEFT = 540 - 380;
+const WORD_SCALE = 700 / 512;
+const WORD_LEFT = 540 - 350;
 const LOGO_CY = 960;
 const BIG = 380; // spark size on screen when it first opens
 
 const Ribbon: React.FC<{ t: number }> = ({ t }) => {
   const op = prog(t, T.spark - 0.1, T.spark + 1.1, easeInOut) * (1 - prog(t, DUR7 - 0.45, DUR7 - 0.05));
   if (op <= 0) return null;
-  const N = 22;
+  const N = 11;
   const M = 70;
   const ph = (t - T.spark) * 0.16;
   const paths: { d: string; o: number }[] = [];
@@ -627,12 +653,12 @@ const Ribbon: React.FC<{ t: number }> = ({ t }) => {
     for (let i = 0; i <= M; i++) {
       const u = i / M;
       // centre curve: a slow S from lower left to upper right, under the logo
-      const cx = lerp(-160, 1240, u);
-      const cy = 1470 - 620 * u + 230 * Math.sin(Math.PI * u * 1.1 + ph * 2) - 60 * Math.sin(2 * Math.PI * u + ph);
-      const tw = Math.cos(2 * Math.PI * (u * 0.75 + ph));
-      const w = 150 * Math.sin(Math.PI * u) * tw;
+      const cx = lerp(-180, 1260, u);
+      const cy = 1290 + 70 * Math.sin(Math.PI * 2 * u + ph * 2) - 40 * Math.sin(Math.PI * u * 3 + ph);
+      const tw = Math.cos(2 * Math.PI * (u * 0.6 + ph));
+      const w = 120 * Math.sin(Math.PI * u) * tw;
       // normal of the centre curve (approximate)
-      const nx = 0.4, ny = 0.92;
+      const nx = 0.12, ny = 0.99;
       const x = cx + nx * w * v * 2;
       const y = cy + ny * w * v * 2;
       d += `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)} `;
@@ -644,7 +670,7 @@ const Ribbon: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: op }}>
       <svg width={1080} height={1920}>
         <defs>
-          <linearGradient id="rb" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor={C.orange} stopOpacity={0} />
             <stop offset="0.35" stopColor={C.orange} stopOpacity={0.9} />
             <stop offset="0.6" stopColor={C.peach} stopOpacity={1} />
@@ -656,11 +682,11 @@ const Ribbon: React.FC<{ t: number }> = ({ t }) => {
         </defs>
         <g filter="url(#rbg)" opacity={0.55}>
           {paths.map((p, i) => (
-            <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={10} strokeOpacity={p.o} />
+            <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={16} strokeOpacity={p.o} />
           ))}
         </g>
         {paths.map((p, i) => (
-          <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={2.1} strokeOpacity={p.o * 0.9} />
+          <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={2.4} strokeOpacity={p.o * 0.75} />
         ))}
       </svg>
     </AbsoluteFill>
@@ -689,9 +715,9 @@ const Logo: React.FC<{ t: number }> = ({ t }) => {
           width: size,
           height: size,
           transform: `rotate(${rot}deg)`,
-          WebkitMaskImage: open < 1 ? `conic-gradient(from -90deg, #000 ${open * 360}deg, transparent ${open * 360 + 0.5}deg)` : undefined,
-          maskImage: open < 1 ? `conic-gradient(from -90deg, #000 ${open * 360}deg, transparent ${open * 360 + 0.5}deg)` : undefined,
-          filter: `drop-shadow(0 0 ${18 + 50 * glow}px rgba(217,119,87,${0.35 + 0.5 * glow}))`,
+          WebkitMaskImage: open < 1 ? `radial-gradient(circle, #000 ${open * 62}%, transparent ${open * 62 + 18}%)` : undefined,
+          maskImage: open < 1 ? `radial-gradient(circle, #000 ${open * 62}%, transparent ${open * 62 + 18}%)` : undefined,
+          filter: `blur(${(1 - open) * 6}px) drop-shadow(0 0 ${18 + 50 * glow}px rgba(217,119,87,${0.35 + 0.5 * glow}))`,
         }}
       >
         <svg width={size} height={size} viewBox="0 0 110 110">
@@ -733,8 +759,8 @@ export const V7Scene: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <AbsoluteFill style={{ opacity: fadeIn * (1 - fadeOut) }}>
-        {t < T.cardsWorld && <ThoughtScene t={t} cam={cam} />}
         <ThreadOverlay t={t} cam={cam} />
+        {t < T.cardsWorld && <ThoughtScene t={t} cam={cam} />}
         {t >= T.cardsWorld && t < T.spark + 0.2 && <PlanScene t={t} cam={cam} />}
         <Ribbon t={t} />
         <Logo t={t} />
@@ -746,17 +772,16 @@ export const V7Scene: React.FC = () => {
 
 // motion-blur windows [from, to, samples]: only on fast moves
 const BLUR: number[][] = [
-  [LINE2_AT - 0.2, LINE2_AT + 0.25, 6],
-  [T.pull, T.pullEnd, 5],
-  [CLICK + 0.04, CLICK + 1.2, 8],
-  [CLICK + 1.2, T.thread, 6],
-  [T.straighten, T.cardsWorld + 0.5, 6],
-  ...T.tick.map((tk) => [tk - 0.52, tk - 0.04, 5]),
-  [T.pullAll, T.pullAll + 0.6, 5],
-  [T.followSend, T.select, 10],
-  [T.retype + 0.78, T.chart, 14],
-  [T.fold - 0.1, T.spark, 6],
-  [T.word - 0.05, T.word + 0.6, 5],
+  [0.4, T.mediumEnd, 6],
+  [CLICK + 0.04, CLICK + 0.9, 14],
+  [CLICK + 0.9, T.thread, 6],
+  [T.straighten, T.cardsWorld + 0.55, 10],
+  ...T.tick.map((tk) => [tk - 0.52, tk - 0.04, 10]),
+  [T.pullAll, T.pullAll + 0.65, 10],
+  [T.dayPush, T.select, 10],
+  [T.chart - 0.45, T.chart, 16],
+  [T.fold - 0.1, T.spark, 8],
+  [T.word - 0.05, T.word + 0.6, 6],
 ];
 
 export const V7: React.FC<{ audio?: boolean }> = ({ audio = true }) => {

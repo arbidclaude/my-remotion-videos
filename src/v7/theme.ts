@@ -2,7 +2,7 @@
 // All times are in seconds. Big hits sit on the music's beat grid, counted from the send click.
 
 export const FPS7 = 60;
-export const DUR7 = 26.0;
+export const DUR7 = 28.0;
 export const FRAMES7 = Math.round(DUR7 * FPS7);
 
 export const C = {
@@ -22,10 +22,12 @@ export const b = (n: number) => CLICK + n * BEAT;
 
 export const T = {
   typeA: 0.12,
-  typeEnd: 3.5,
-  pull: 2.25,
-  pullEnd: 3.45,
-  cursorIn: 3.15,
+  typeEnd: 3.2,
+  medium: 0.95, // macro hands over to a readable medium framing
+  mediumEnd: 1.75,
+  pull: 3.3,
+  pullEnd: 3.8,
+  cursorIn: 3.35,
   click: CLICK,
   burst: CLICK + 0.06,
   thread: b(10), // 8.98
@@ -35,15 +37,15 @@ export const T = {
   peel: b(16) + 0.02, // cards swing out right after the hand-off
   tick: [b(18), b(20), b(22), b(24), b(26)],
   pullAll: b(26.6),
-  followType: b(28) - 0.15,
+  followType: b(27.4),
   followSend: b(30),
-  select: b(31),
-  retype: b(31) + 0.38,
-  chart: b(34),
-  pullBack: b(34.8),
-  fold: b(36),
-  spark: b(38),
-  word: b(40),
+  dayPush: b(30) + 0.55, // after the pulse reaches Day 1
+  select: b(32.5),
+  retype: b(32.5) + 0.38,
+  chart: b(37.5),
+  fold: b(39.5),
+  spark: b(41.5),
+  word: b(43.5),
   end: DUR7,
 };
 
