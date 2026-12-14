@@ -186,10 +186,10 @@ const USEFUL = FRAGS.filter((f) => f.useful !== undefined).sort((a, c) => (a.use
 
 const fragFont = (kind: Frag["kind"]): React.CSSProperties =>
   kind === "serif"
-    ? { fontFamily: SERIF, fontStyle: "italic", fontSize: 58, letterSpacing: "-0.01em" }
+    ? { fontFamily: SERIF, fontStyle: "italic", fontSize: 80, letterSpacing: "-0.01em" }
     : kind === "mono"
-      ? { fontFamily: MONO, fontWeight: 500, fontSize: 34, letterSpacing: "0.02em" }
-      : { fontFamily: SANS_VAR, fontWeight: 500, fontSize: 44, letterSpacing: "-0.02em" };
+      ? { fontFamily: MONO, fontWeight: 500, fontSize: 46, letterSpacing: "0.02em" }
+      : { fontFamily: SANS_VAR, fontWeight: 500, fontSize: 60, letterSpacing: "-0.02em" };
 
 /* thread: Catmull-Rom spline through the useful thoughts */
 const THREAD_PTS: V3[] = [[-40, -1500, -4300], ...USEFUL.map((f) => f.p), [40, 1500, -4350]];
@@ -253,20 +253,20 @@ const tickKeys: number[][] = [];
 T.tick.forEach((tk, k) => {
   const y = cardY(k);
   const yaw = k % 2 === 0 ? -9 : -5;
-  tickKeys.push([tk - 0.52, k === 0 ? -150 : -250, k === 0 ? -250 : cardY(k - 1) + 8, 0, P / 1.85, yaw + 2, 4, 0]);
-  tickKeys.push([tk - 0.06, -250, y + 4, 0, P / 1.9, yaw, 5, 0]);
-  tickKeys.push([tk + 0.3, -245, y, 0, P / 1.88, yaw + 0.5, 5, 0]);
+  tickKeys.push([tk - 0.52, -130, k === 0 ? -250 : cardY(k - 1) + 8, 0, P / 1.62, yaw + 2, 4, 0]);
+  tickKeys.push([tk - 0.06, -140, y + 4, 0, P / 1.68, yaw, 5, 0]);
+  tickKeys.push([tk + 0.22, -136, y, 0, P / 1.66, yaw + 0.5, 5, 0]);
 });
 const cardCam = camKeys([
   [T.cardsWorld, 0, 0, 0, P, 0, 0, 0],
   ...tickKeys,
-  [T.pullAll, -60, 120, 0, P / 1.15, -4, 4, 0],
-  [T.pullAll + 0.55, CARD_X, 175, 0, P * 1.13, 0, 4, 0],
+  [T.pullAll + 0.12, -60, 120, 0, P / 1.15, -4, 4, 0],
+  [T.pullAll + 0.6, CARD_X, 175, 0, P * 1.13, 0, 4, 0],
   [T.followSend + 0.05, CARD_X, 185, 0, P * 1.12, 1, 4, 0],
-  [T.select - 0.05, CARD_X - 20, cardY(0) - 6, 0, P / 1.45, -4, 3, 0],
-  [T.retype + 0.9, CARD_X - 10, cardY(0), 0, P / 1.47, -3, 3, 0],
-  [T.chart - 0.12, CARD_X + 10, cardY(3), 0, P / 1.32, 2, 3, 0],
-  [T.chart + 0.45, CARD_X + 14, cardY(3), 0, P / 1.33, 2.5, 3, 0],
+  [T.select - 0.05, CARD_X + 10, cardY(0) - 6, 0, P / 1.3, -3, 3, 0],
+  [T.retype + 0.78, CARD_X + 16, cardY(0), 0, P / 1.32, -2, 3, 0],
+  [T.chart - 0.04, CARD_X + 20, cardY(3), 0, P / 1.3, 2, 3, 0],
+  [T.chart + 0.5, CARD_X + 24, cardY(3), 0, P / 1.31, 2.5, 3, 0],
   [T.fold - 0.08, 0, 0, 0, P, 0, 0, 0],
   [T.fold + 0.35, 0, 0, 0, P, 0, 0, 0],
   [T.spark, SPINE_X, 0, 0, P, 0, 0, 0],
@@ -382,7 +382,7 @@ const PromptBox: React.FC<{ t: number }> = ({ t }) => {
 const FragmentPill: React.FC<{ f: Frag; lit: number }> = ({ f, lit }) => (
   <div
     style={{
-      padding: f.kind === "serif" ? "10px 34px 14px" : "18px 32px",
+      padding: f.kind === "serif" ? "12px 42px 18px" : "22px 40px",
       whiteSpace: "nowrap",
       color: lit > 0 ? `rgba(255,${Math.round(lerp(237, 236, lit))},${Math.round(lerp(228, 222, lit))},1)` : C.cream,
       ...fragFont(f.kind),
@@ -419,7 +419,7 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
           const useful = f.useful !== undefined;
           const lit = useful ? prog(head, U_AT[f.useful as number] - 0.015, U_AT[f.useful as number] + 0.04, easeOut) : 0;
           const fadeOut = useful ? 0 : noiseFade;
-          const blur = dof(cam, p, 8) + fadeOut * 7;
+          const blur = dof(cam, p, 5.5) + fadeOut * 7;
           const op = prog(t, t0, t0 + 0.2) * near * (1 - 0.82 * fadeOut) * (1 - allFade);
           if (op <= 0.01) return null;
           const tilt = (rand(k * 9 + 5) - 0.5) * 18;
@@ -676,7 +676,7 @@ const Logo: React.FC<{ t: number }> = ({ t }) => {
   const size = lerp(BIG * lerp(0.12, 1, grow), finalSize, move);
   const cx = lerp(540, WORD_LEFT + 55 * WORD_SCALE, move);
   const rot = lerp(-50, 0, easeOutBack(clamp((t - T.spark) / 0.7))) + 4 * Math.sin((t - T.spark) * 1.3) * (1 - move);
-  const word = prog(t, T.word + 0.12, T.word + 0.72, easeOut);
+  const word = prog(t, T.word + 0.36, T.word + 0.9, easeOut);
   const glow = Math.exp(-Math.max(0, t - T.spark) * 2.5);
   return (
     <AbsoluteFill>
@@ -754,7 +754,7 @@ const BLUR: number[][] = [
   ...T.tick.map((tk) => [tk - 0.52, tk - 0.04, 5]),
   [T.pullAll, T.pullAll + 0.6, 5],
   [T.followSend, T.select, 10],
-  [T.chart - 0.5, T.chart, 5],
+  [T.retype + 0.78, T.chart, 14],
   [T.fold - 0.1, T.spark, 6],
   [T.word - 0.05, T.word + 0.6, 5],
 ];
