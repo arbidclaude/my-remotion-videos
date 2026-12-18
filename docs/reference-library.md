@@ -121,3 +121,15 @@ Every Drive reference was re-watched frame by frame (contact sheets at 2.5 fps, 
   in orange per line; a single moving glow, never a full-screen wash.
 - **Rules we adopt:** one brightest point per shot and the eye path planned through it; darken or
   defocus everything that isn't the subject; rim light over flat fill; no evenly lit grids of copies.
+
+## Cliptalk "64 viral Claude motion graphics" gallery (Dec 18)
+Saved as `docs/reference-notes/cliptalk/` (MIT): 64 style cards plus `craft.md` and `qa.md`.
+Rules we adopt from it, alongside our own:
+- **Readable hold:** each line stays at least 0.5 s + 0.3 s per word. A repeated one-word slam may flash.
+- **One entrance ease and one move ease per film**; arrive slow, leave fast (exit 40–50% of entrance).
+- **Swaps in place:** the old text is gone before the new one is readable (no half-faded overlap).
+- **Staggers:** characters 0.02–0.04 s, words 0.05–0.09 s, cards 0.08–0.12 s; a group over ~0.6 s feels slow.
+- **Every transition needs a cause** (palette flip, match cut, sequence push, reveal); otherwise a hard cut on the beat.
+- **QA additions:** no settled text smaller than ~28 px at 1080 wide; first words readable by 0.3 s;
+  no mid-film stretch over 2.5 s where nothing changes; logo holds 1.2–2 s at the end.
+- **The skill itself is not installed:** it writes single-file HTML with GSAP, which our guardrails forbid.
