@@ -131,3 +131,9 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
 - **Setup script:** the environment has one, so fresh sessions run `npm ci`, `fetch-assets.sh` and `mix.py` for every film automatically. It skips quietly on branches without these files.
 - YouTube is blocked, so download videos to Drive first.
 - Render with the headless-shell browser path given in CLAUDE.md.
+
+## V7 v2 relight (Dec 18)
+`out/V7-ThinkItThrough-v2.mp4` (videos branch). Same story, timing and mix as V7; lighting pass from
+`docs/motion-rules.md`: one moving key light in the thought cloud, only the active plan card lit, inverse-square
+glows, perceptual scale-ins, softer ribbon under the logo. Checker: the evenly lit cards (19.5-22 s) are fixed;
+remaining SPLIT flags are the thread's lit thoughts (deliberate) and the punch-through flight (4.5-6.5 s).
