@@ -27,6 +27,10 @@ reference does (to borrow from) lives in `docs/reference-library.md`, including 
 - A landed title holds **dead still**. Any slow push goes on the camera/background, never on the landed text.
 - Swaps in place: the old text is gone before the new one is readable (no half-faded overlap).
 - Anticipation and follow-through: wind up before big moves; parts keep moving after the body stops.
+- **Fast moves (the "dash" recipe):** wind-up (lean back a few frames), squash into the move and stretch along it,
+  a whoosh out and a skid/stop sound on landing, 2–4 fading afterimages, speed streaks plus a small dust/particle
+  kick at the start, and the camera leading slightly in the direction of travel. Without these, a fast move
+  "slides on ice". Use on cursors, cards, logos, anything that dashes.
 - Zooms, push-ins and scale-ins use `interpolate(..., { output: 'perceptual-scale' })` (Remotion 4.0.546) so
   they feel even instead of rushing at the end.
 - 3–5 transition types per film, each caused by something on screen (zoom through a button, iris from a click,

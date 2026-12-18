@@ -125,3 +125,15 @@ Every Drive reference was re-watched frame by frame (contact sheets at 2.5 fps, 
 Saved as `docs/reference-notes/cliptalk/` (MIT): 64 style cards plus `craft.md` and `qa.md`.
 Its craft and QA rules are merged into `docs/motion-rules.md`. The skill itself is not installed: it writes
 single-file HTML with GSAP, which our guardrails forbid.
+
+## Batch 9 (Dec 18)
+- **"How to make a dash feel fast"** (Drive 1SVa7p74I1pUClps8BieQk0w1cnXeiW4g, 69 s, white background, purple
+  3D cube on an ellipse track, BEFORE/AFTER split, "STEP 1–5" pills, progress dashes under the caption).
+  Five fixes: wind-up, squash and stretch, whoosh + skid sound, afterimages, speed lines + dust kick; bonus:
+  camera leads the move. Recipe saved in `docs/motion-rules.md`. The before/after split with a step counter
+  is a strong tutorial format.
+- **Sculta 3D tool promo** (Drive 1CjUGwxYhzVa2yZaFyDgaMmVqJdU4cQ4J, 32 s): "Blender rebuilt in a 1 MB file for
+  AI agents". Real tool: github.com/wrong-nebula/sculta (GPL-3.0, formerly Forma), a CAD-style modeller
+  (boxes, booleans, bevels, threads) exporting .glb/.step/.stl with plain grey 4-view preview renders.
+  Not installed: it builds hard-surface parts, not animation, lighting or materials; Remotion + three.js
+  already cover our 3D (extruded logos and type). Revisit only if a film needs a precise product model (.glb).
