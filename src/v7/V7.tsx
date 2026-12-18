@@ -96,8 +96,22 @@ const glass = (rim: number, radius: number, fill = 0.86): React.CSSProperties =>
   boxShadow: `inset 0 1px 0 rgba(255,235,220,0.10), inset 0 0 46px rgba(217,119,87,${0.05 + 0.13 * rim}), 0 0 ${26 + 50 * rim}px rgba(217,119,87,${0.06 + 0.2 * rim}), 0 40px 90px rgba(0,0,0,0.55)`,
 });
 
+// light falls off with inverse square, 1/(1+(r/r0)^2), as 14 stops so there is no visible edge
+const falloff = (rgb: string, a: number, r0 = 0.3) => {
+  const edge = 1 / (1 + (1 / r0) ** 2);
+  const stops: string[] = [];
+  for (let i = 0; i <= 13; i++) {
+    const r = i / 13;
+    const v = (1 / (1 + (r / r0) ** 2) - edge) / (1 - edge);
+    stops.push(`rgba(${rgb},${(a * v).toFixed(4)}) ${(r * 100).toFixed(1)}%`);
+  }
+  return `radial-gradient(closest-side, ${stops.join(", ")})`;
+};
+// perceptual scale: equal steps in log space, so scale-ins don't rush at the end
+const lerpScale = (a: number, c: number, e: number) => a * Math.pow(c / a, e);
+
 const Pool: React.FC<{ p: V3; w: number; h: number; a: number }> = ({ p, w, h, a }) => (
-  <Obj p={p} style={{ width: w, height: h, borderRadius: "50%", background: `radial-gradient(closest-side, rgba(217,119,87,${a}), rgba(217,119,87,${a * 0.35}) 45%, rgba(217,119,87,0) 100%)` }} />
+  <Obj p={p} style={{ width: w, height: h, borderRadius: "50%", background: falloff("217,119,87", a) }} />
 );
 
 /* ------------------------------------------------------------------ */
@@ -426,6 +440,10 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
   const allFade = prog(t, T.straighten - 0.25, T.straighten + 0.35, easeInOut);
   const boxDepth = project(cam, [0, 0, 0]).depth;
   const boxOn = boxDepth > 140;
+  const hs = project(cam, THREAD[Math.min(NS, Math.round(head * NS))]);
+  const follow = prog(t, T.thread + 0.15, T.thread + 0.75, easeInOut);
+  const keyX = lerp(540, hs.x, follow);
+  const keyY = lerp(1000, hs.y, follow);
   return (
     <World cam={cam}>
       <Pool p={[0, 60, -500]} w={1700} h={1200} a={0.16 * (1 - prog(t, CLICK, CLICK + 0.6))} />
@@ -449,11 +467,14 @@ const ThoughtScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
           const fadeOut = useful ? 0 : noiseFade;
           const blur = dof(cam, p, 5.5) + fadeOut * 7;
           const op = prog(t, t0, t0 + 0.2) * near * (1 - 0.82 * fadeOut) * (1 - allFade);
+          const kd = Math.hypot(pr.x - keyX, (pr.y - keyY) * 0.8) / 430;
+          const key = 1 / (1 + kd * kd);
+          const bright = Math.max(0.3 + 0.7 * key, 0.3 + 0.42 * lit);
           if (op <= 0.01) return null;
           const tilt = (rand(k * 9 + 5) - 0.5) * 18;
           return (
-            <Obj key={k} p={p} ry={(rand(k * 9 + 3) - 0.5) * 24} rz={tilt * (1 - 0.8 * lit)} s={lerp(0.35, 1, e)} style={{ opacity: op, filter: blur > 0.4 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
-              <FragmentPill f={f} lit={lit} />
+            <Obj key={k} p={p} ry={(rand(k * 9 + 3) - 0.5) * 24} rz={tilt * (1 - 0.8 * lit)} s={lerpScale(0.35, 1, e)} style={{ opacity: op, filter: `brightness(${bright.toFixed(3)})${blur > 0.4 ? ` blur(${blur.toFixed(2)}px)` : ""}` }}>
+              <FragmentPill f={f} lit={Math.max(lit * 0.6, key > 0.8 ? (key - 0.8) * 2.5 : 0)} />
             </Obj>
           );
         })}
@@ -532,7 +553,18 @@ const MiniChart: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// which card holds the light, and when (card, from, to)
+const ACTIVE: [number, number, number][] = [
+  ...DAYS.map((_, k) => [k, k === 0 ? T.peel - 0.3 : T.tick[k] - 0.55, k === 4 ? T.pullAll + 0.2 : T.tick[k + 1] - 0.55] as [number, number, number]),
+  [0, T.followSend + 0.3, T.chart - 0.5],
+  [3, T.chart - 0.5, T.fold + 0.4],
+];
+const activeW = (k: number, t: number) =>
+  ACTIVE.reduce((m, [c, a, z]) => (c === k ? Math.max(m, prog(t, a - 0.12, a + 0.18, easeInOut) * (1 - prog(t, z - 0.12, z + 0.18, easeInOut))) : m), 0);
+const DIM = 0.42;
+
 const DayCard: React.FC<{ t: number; k: number }> = ({ t, k }) => {
+  const w = activeW(k, t);
   const checked = prog(t, T.tick[k], T.tick[k] + 0.25, easeOut);
   // Day 1 live edit
   let text: string = DAYS[k];
@@ -549,7 +581,7 @@ const DayCard: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   }
   const rewritten = k === 0 ? Math.max(t >= T.retype + 0.78 ? prog(t, T.retype + 0.78, T.retype + 1.2, easeOut) : 0, t > T.followSend + 0.45 ? Math.exp(-(t - T.followSend - 0.45) * 3) * 0.9 : 0) : 0;
   return (
-    <div style={{ width: CARD_W, height: CARD_H, position: "relative", ...glass(Math.max(checked * 0.75, rewritten), 30) }}>
+    <div style={{ width: CARD_W, height: CARD_H, position: "relative", ...glass(Math.max(0.08 + 0.82 * w, rewritten), 30) }}>
       <div style={{ position: "absolute", left: 46, top: 30, fontFamily: MONO, fontWeight: 500, fontSize: 24, letterSpacing: "0.16em", color: C.orangeHi, opacity: 0.6 + 0.4 * checked }}>DAY {k + 1}</div>
       <div style={{ position: "absolute", left: 46, top: 70, height: 64, lineHeight: "64px", fontFamily: SERIF_TEXT, fontWeight: 420, fontSize: 48, letterSpacing: "-0.01em", color: checked > 0 ? C.cream : C.creamDim, whiteSpace: "pre" }}>
         {sel > 0 && <div style={{ position: "absolute", left: -6, top: 6, height: 54, width: 452 * sel, borderRadius: 8, background: "rgba(217,119,87,0.42)" }} />}
@@ -584,9 +616,14 @@ const PlanScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
   const followIn = prog(t, T.pullAll + 0.15, T.pullAll + 0.6, easeOutExpo);
   const followOut = prog(t, T.followSend + 0.1, T.followSend + 0.45, easeInExpo);
   const endDot = prog(t, T.fold + 0.7, T.spark, easeInOut);
+  const ws = DAYS.map((_, k) => activeW(k, t));
+  const wSum = ws.reduce((a, c) => a + c, 0);
+  const keyY = wSum > 0.001 ? ws.reduce((a, c, k) => a + c * cardY(k), 0) / wSum : FOLLOW_Y;
+  const keyA = Math.max(Math.min(1, wSum), followIn * (1 - followOut));
   return (
     <World cam={cam}>
-      <Pool p={[0, 0, -600]} w={2000} h={2400} a={0.12 * (1 - contract)} />
+      <Pool p={[0, 0, -600]} w={2000} h={2400} a={0.06 * (1 - contract)} />
+      <Pool p={[CARD_X - 60, wSum > 0.001 ? keyY : FOLLOW_Y, -60]} w={1500} h={640} a={0.2 * keyA * (1 - contract)} />
       {/* spine */}
       <Obj p={[SPINE_X, 0, 0]} style={{ width: 4 + 6 * endDot, height: Math.max(spineLen, 4 + 6 * endDot), borderRadius: 6, background: `linear-gradient(180deg, rgba(244,168,135,0.0), ${C.orangeHi} 8%, ${C.orangeHi} 92%, rgba(244,168,135,0))`, boxShadow: `0 0 ${18 + 30 * endDot}px rgba(217,119,87,${0.7 + 0.3 * endDot})` }} />
       {pulseOp > 0 && <Obj p={[SPINE_X, pulseY, 2]} style={{ width: 34, height: 90, borderRadius: 20, background: "#FFE8DA", opacity: pulseOp, filter: "blur(6px)", boxShadow: `0 0 40px 14px rgba(217,119,87,0.8)` }} />}
@@ -603,14 +640,14 @@ const PlanScene: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
         return (
           <React.Fragment key={k}>
             {op > 0 && (
-              <Obj p={[CARD_X, cardY(k), 0]} style={{ opacity: op }}>
+              <Obj p={[CARD_X, cardY(k), 0]} style={{ opacity: op, filter: `brightness(${lerp(DIM, 1, Math.max(ws[k], fold)).toFixed(3)})` }}>
                 <div style={{ transform: `rotateY(${ry}deg)`, transformOrigin: "0px 50%" }}>
                   <DayCard t={t} k={k} />
                 </div>
               </Obj>
             )}
             {nodeOp > 0 && (
-              <Obj p={[SPINE_X, cardY(k), 1]} style={{ width: 46, height: 46, opacity: nodeOp }}>
+              <Obj p={[SPINE_X, cardY(k), 1]} style={{ width: 46, height: 46, opacity: nodeOp, filter: `brightness(${lerp(0.55, 1, Math.max(ws[k], 1 - chk)).toFixed(3)})` }}>
                 <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "2px solid rgba(244,168,135,0.55)", background: C.bg }} />
                 <div style={{ position: "absolute", left: 16, top: 16, width: 14, height: 14, borderRadius: "50%", background: "#FFE3D2", boxShadow: "0 0 14px 4px rgba(217,119,87,0.7)", opacity: 1 - chk }} />
                 <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `linear-gradient(160deg, ${C.peach}, ${C.orangeHi})`, transform: `scale(${chk})`, boxShadow: `0 0 22px rgba(217,119,87,0.8)` }}>
@@ -680,13 +717,13 @@ const Ribbon: React.FC<{ t: number }> = ({ t }) => {
             <feGaussianBlur stdDeviation={22} />
           </filter>
         </defs>
-        <g filter="url(#rbg)" opacity={0.55}>
+        <g filter="url(#rbg)" opacity={0.4}>
           {paths.map((p, i) => (
             <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={16} strokeOpacity={p.o} />
           ))}
         </g>
         {paths.map((p, i) => (
-          <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={2.4} strokeOpacity={p.o * 0.75} />
+          <path key={i} d={p.d} fill="none" stroke="url(#rb)" strokeWidth={2.4} strokeOpacity={p.o * 0.6} />
         ))}
       </svg>
     </AbsoluteFill>
@@ -699,7 +736,7 @@ const Logo: React.FC<{ t: number }> = ({ t }) => {
   const grow = easeOutBack(clamp((t - T.spark) / 0.55));
   const move = prog(t, T.word - 0.05, T.word + 0.55, easeInOut);
   const finalSize = 110 * WORD_SCALE;
-  const size = lerp(BIG * lerp(0.12, 1, grow), finalSize, move);
+  const size = lerpScale(BIG * lerpScale(0.12, 1, Math.max(grow, 0.001)), finalSize, move);
   const cx = lerp(540, WORD_LEFT + 55 * WORD_SCALE, move);
   const rot = lerp(-50, 0, easeOutBack(clamp((t - T.spark) / 0.7))) + 4 * Math.sin((t - T.spark) * 1.3) * (1 - move);
   const word = prog(t, T.word + 0.36, T.word + 0.9, easeOut);
