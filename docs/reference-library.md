@@ -105,3 +105,19 @@ Every Drive reference was re-watched frame by frame (contact sheets at 2.5 fps, 
 8. **Light as an event.** Light wings burst from a "Feedback submitted" pill (Evy), a ring ripple floods the screen on "one tap" (messaging app), a light cone from a cursor tip (Lovable), a glowing wire travelling through chips to show a process (AvaAI).
 9. **Openings and endings mirror.** Logo dissolves into particles at the start and particles reform the logo at the end (Pinterest); icon at start and end (messaging app, Flow.ai). Most loop.
 10. **What NOT to copy.** Nearly every reference wastes 3-5 s on an empty screen or paused play button before anything happens, and the long ones (AvaAI, Evy, Revuzo) sag during dashboard pans. Our rule: something meaningful moves in frame 1, and no UI hold longer than about 3 s.
+
+## "Most Claude animations look cheap" (Drive 1TEdU5moq39y1fYtul7P-1_iG-_vvUD8y, added Dec 18)
+74 s vertical, voiceover. A glowing orange phoenix carries the whole film on dark navy; a tiny
+`movement / light / camera / sound` track panel at the bottom fills in as each topic is explained.
+- **Thesis:** cheap looks come from a thousand unmade "safe" choices; direction is deciding them before frame one.
+- **Movement:** no constant speed. Ease in/out, anticipation (pull back before the jump), follow-through
+  (the body stops, the tail feathers keep going). Shown as a linear line vs an S-curve graph.
+- **Light (the key rule):** the eye goes to the brightest spot. One hot spot per frame (the phoenix's
+  chest/head), everything else falls off into dark. "Cheap" = everything lit the same (a flat grid of
+  identical, evenly lit copies). It also lights a dark scene with a single rim light tracing the subject.
+- **Sound:** every move gets a sound or it has no weight (George Lucas: sound is half the film).
+- **Craft worth borrowing:** one hero object reused for every point; the grey "undirected" version vs the
+  lit version as before/after; a mini timeline HUD that tracks the film's own structure; accent word
+  in orange per line; a single moving glow, never a full-screen wash.
+- **Rules we adopt:** one brightest point per shot and the eye path planned through it; darken or
+  defocus everything that isn't the subject; rim light over flat fill; no evenly lit grids of copies.
