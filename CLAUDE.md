@@ -85,6 +85,9 @@ Two vertical films were rebuilt from scratch in Remotion from client cuts (`publ
 ## Project memory
 Start every new session by reading `docs/project-history.md` (people, preferences, delivered films, open ideas, tooling decisions).
 
+## Motion and lighting rules
+Before planning or reviewing a film, read `docs/motion-rules.md` (direction, eases, holds, one-hot-spot lighting, measured QA with `scripts/qa/motion-check.sh`).
+
 ## Full reference library
 Every Drive reference (39 files), with what to borrow, the 10 colour palettes and the code version of the AE glow: see `docs/reference-library.md`. Read it before planning any new video.
 
