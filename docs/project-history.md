@@ -13,6 +13,7 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 - **No dot-grid backgrounds** (Saad, Dec 12): they look too AI. Applies to every new project. Use plain, textured or photographic backgrounds instead.
 - **Adding tools:** be careful. Check every skill, plugin or package (read its code, test it here) before installing. Prefer official Remotion packages to third-party skills. Avoid duplicate or overlapping skills.
 - **Talking-head rules:** the "unslop" rules (one font, no gradient backgrounds, no filters, no fake tracking) are for edits of real footage of Saad talking, not for faceless motion pieces.
+- **3D tools (Dec 21):** Sculta (CAD-style GLB generator for agents) checked but not installed: it only builds hard-surface props, and using GLBs would also need `@remotion/three` + three.js (not installed) rendered on this CPU-only container. Revisit if a film needs real 3D props.
 - **Talking-head tools:** wait until Saad actually sends footage (`@remotion/captions`, whisper, a jump-cut skill).
 
 ## Delivered films (all 1080×1920, 30 fps)

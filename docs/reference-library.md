@@ -137,3 +137,16 @@ single-file HTML with GSAP, which our guardrails forbid.
   (boxes, booleans, bevels, threads) exporting .glb/.step/.stl with plain grey 4-view preview renders.
   Not installed: it builds hard-surface parts, not animation, lighting or materials; Remotion + three.js
   already cover our 3D (extruded logos and type). Revisit only if a film needs a precise product model (.glb).
+
+## Dec 21 additions
+- **"Make a dash feel fast" (Drive 1SVa7p74I1pUClps8BieQk0w1cnXeiW4g, 69 s):** a tutorial reel. White background, a
+  purple 3D blob dashing around an ellipse, "HOW TO" header with a progress bar of dashes, purple step pills
+  ("STEP 1 WIND-UP!"), kinetic captions with the key word coloured, before/after split at start and end, sound-word
+  stickers ("WHOOSH!", "SKRRT!"). The five steps plus camera lead are in `docs/motion-rules.md` (Fast moves).
+  Borrow: the before/after open, the step-pill + progress-dash HUD for any tips/tutorial format.
+- **"Someone rebuilt Blender in a 1 MB file" (Drive 1CjUGwxYhzVa2yZaFyDgaMmVqJdU4cQ4J, 32 s):** promo for Sculta
+  (github.com/wrong-nebula/sculta, GPL-3.0, ~34k stars, verified Dec 21). Style worth borrowing: one word at a time
+  with a highlighter box on the key word, serif-italic contrast words, a small pixel mascot that rides every card,
+  benchmark bars, checkmark grids, dark open and dark comment-UI close with a circle wipe.
+  The tool itself: a pure-Rust CAD-style modeling engine (boxes, cylinders, bevels, booleans) that exports GLB/STL
+  and renders PNG previews; no animation, no organic shapes or characters. Not installed (see project history).

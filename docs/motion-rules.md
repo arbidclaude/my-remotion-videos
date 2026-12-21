@@ -37,6 +37,16 @@ reference does (to borrow from) lives in `docs/reference-library.md`, including 
   object becomes the world, palette flip). Cut on the fastest frame of a move. Otherwise a hard cut on the beat.
 - Text being read moves at most ~3 px per frame; settled text is never under ~28 px at 1080 wide.
 
+## Fast moves (from the "make a dash feel fast" reference, Dec 21)
+A fast move needs all of these, not just a short duration:
+1. **Wind-up:** lean back for a few frames before going.
+2. **Squash and stretch:** squash into the move, stretch along the direction of travel, settle back on stop.
+3. **Sound:** a whoosh going out and a skid/impact when it stops.
+4. **Afterimages:** 3-5 ghost copies along the path that fade fast (sample earlier times, lower opacity).
+5. **Speed lines and dust:** a few streaks along the path, a small kick of particles at the start/stop.
+6. **Camera leads:** the camera moves slightly ahead in the direction of travel, then settles.
+Use for whips, punches and hero-object moves; never on text being read.
+
 ## Lighting (dark pieces)
 - **One hot spot per frame, and it is the thing that moves** (motion draws the eye even more than brightness).
   Everything else falls off into darkness; secondary elements sit ~3 stops below (sRGB ~100/255 next to a white core).
