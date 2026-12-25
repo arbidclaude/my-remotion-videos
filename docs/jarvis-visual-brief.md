@@ -2,9 +2,9 @@
 
 Hi Claude. You've nearly finished building my Jarvis, and it works. **Now I want it to look great.** This message is only about looks and motion. Please don't change how Jarvis hears, thinks, talks or controls anything, and don't add new features.
 
-I'm attaching **`jarvis-filament-demo.html`**, a working example of the look. Open it in a browser and watch it for about 40 seconds before you plan anything. **This is the look I want.** It replaces our blue rings, the glowing centre and the sound bars. Match it as closely as you can.
+I'm attaching **`jarvis-filament-demo.html`**, a working example of the look. Open it in a browser and watch it for about 40 seconds before you start. **This is the look I want.** It replaces our blue rings, the glowing centre and the sound bars. Match it as closely as you can.
 
-**First, reply with a short plan:** what our interface is built with, which parts of the demo can be used directly, what you'd change on each screen, and where each thing we already have will go. Wait for me to say "build it".
+**Start building right away.** You don't need to send me a plan or wait for my approval. When you're done, tell me briefly what you changed, where each thing we already had went, and anything that didn't fit.
 
 ---
 
@@ -98,7 +98,7 @@ const ok = await jarvis.ask({ title: 'Send this to Rafi?', more: 'the message',
 - **Time the words to his voice.** If our voice tool gives word timings, use them. If not, spread the words across the length of the audio by how long each word is.
 - **If we have permission questions,** keep our spoken "yes" and "no" working, and show the exact action in the question.
 - Delete the part marked "Demo only".
-- If our interface **isn't** a web page, tell me in your plan whether to rebuild this look in what we have or switch only the screen to a web page. Explain which is less risky.
+- If our interface **isn't** a web page, choose the less risky option yourself: rebuild this look in what we have, or switch only the screen to a web page. Keep a copy of the current screen so we can go back, and tell me which you chose and why.
 
 ## 7. Before you say it's done
 
