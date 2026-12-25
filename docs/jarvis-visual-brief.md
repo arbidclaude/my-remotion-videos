@@ -1,10 +1,10 @@
 # Jarvis: visual upgrade
 
-Hi Claude. You've nearly finished building my Jarvis, and it works. **Now I want it to look great.** This message is only about looks and motion. Please don't change how Jarvis hears, thinks, talks or controls anything.
+Hi Claude. You've nearly finished building my Jarvis, and it works. **Now I want it to look great.** This message is only about looks and motion. Please don't change how Jarvis hears, thinks, talks or controls anything, and don't add new features.
 
-I'm attaching **`jarvis-filament-demo.html`**, a working example of the look. Open it in a browser and watch it for about 40 seconds before you plan anything. The person who wrote this hasn't seen my Jarvis, so fit the ideas to what we really have.
+I'm attaching **`jarvis-filament-demo.html`**, a working example of the look. Open it in a browser and watch it for about 40 seconds before you plan anything. **This is the look I want.** It replaces our blue rings, the glowing centre and the sound bars. Match it as closely as you can.
 
-**First, reply with a short plan:** what our interface is built with, which parts of the demo can be used directly, what you'd change on each screen, and anything here that doesn't suit our app. Wait for me to say "build it".
+**First, reply with a short plan:** what our interface is built with, which parts of the demo can be used directly, what you'd change on each screen, and where each thing we already have will go. Wait for me to say "build it".
 
 ---
 
@@ -24,18 +24,37 @@ Most Jarvis screens are blue rings, spinning dials and fake numbers. Ours is a s
 
 There is only ever **one** wire. It changes shape and never gets swapped for another object.
 
-**The permission line is also the timer.** It burns down like a fuse from right to left. If it runs out, the answer is **no**. Keep that rule.
+**If we ask permission before doing things,** the line above the question is also the timer. It burns down like a fuse from right to left. If it runs out, the answer is **no**. If our questions have no time limit today, just keep the line lit.
 
-## 2. Layout
+## 2. What we already have, and where it goes
 
-- Wire on the left, words on the right, lots of empty space. On a narrow window, the wire goes on top.
+Every function on our current screen stays and keeps working. Only the look changes.
+
+| Now | In the new look |
+|---|---|
+| Blue rings and glowing centre | The wire |
+| Sound bars | Gone. The wire moves with the sound instead |
+| Green for listening, orange for working | Gone. The wire's heat and shape show it |
+| "Listening" and "Speaking" labels | Gone from view, but keep them for screen readers |
+| Live steps, like "Clicking Play button" | Small grey text under what I said, while the wire is in its **thinking** shape |
+| What I said, and his reply | As in the demo: mine small and grey, his large and serif |
+| "Say Hey Jarvis" and the "Try:" list | Small grey text on the right, only while he's idle and nothing has been said yet |
+| "Or type a command" box | Bottom right, in line with the words. Plain dark fill, no blue border |
+| "Hey Jarvis: on", "Speech: on", Settings | Bottom left, small and grey, under the wire |
+| The spaced-out "JARVIS" title and the clock | Remove both. Windows already shows them |
+
+If we don't have one of the demo's states yet, such as asking permission, skip it and tell me. Don't build it as part of this.
+
+## 3. Layout
+
+- Wire on the left, words on the right, lots of empty space.
 - **What I said:** small and grey. **What Jarvis says:** large, in a serif font. No chat bubbles.
 - Each word appears as he says it, in amber, then cools to cream.
-- Show one exchange at a time. Older ones go in a history screen that I open when I want it.
+- Show one exchange at a time.
 - When an answer needs more than words (a list, a timer, the weather), show it under his reply as plain, well-spaced text. No grid of cards.
-- If we have a small always-on-top window, show only the wire, and grow it to the full layout when he speaks.
+- Open the window wide, like the demo. If I make it narrow, the wire moves to the top.
 
-## 3. Exact values
+## 4. Exact values
 
 | Thing | Value |
 |---|---|
@@ -51,7 +70,7 @@ There is only ever **one** wire. It changes shape and never gets swapped for ano
 
 **Light:** only one bright thing on screen at a time, and it should be the thing that's moving. The soft glow in the room follows the hottest part of the wire and fades naturally, with no visible edge.
 
-## 4. Please don't use
+## 5. Please don't use
 
 - Blue or cyan "hologram" colours, spinning rings, radar sweeps or hexagons
 - Dot grids or line grids in the background
@@ -61,7 +80,7 @@ There is only ever **one** wire. It changes shape and never gets swapped for ano
 - Emojis as icons
 - Text that keeps moving after it has arrived
 
-## 5. How to connect it
+## 6. How to connect it
 
 The demo has a small set of commands. If our interface is a web page (including Electron, Tauri or pywebview), use its code directly:
 
@@ -77,21 +96,17 @@ const ok = await jarvis.ask({ title: 'Send this to Rafi?', more: 'the message',
 
 - **Use real sound levels.** The demo fakes them with random numbers. Measure the loudness of the mic and of his voice about 30 times a second and pass it to `setLevel`.
 - **Time the words to his voice.** If our voice tool gives word timings, use them. If not, spread the words across the length of the audio by how long each word is.
-- **Saying "yes" or "no" must work too.** Connect it to the same answer as the buttons.
-- **Always show the exact action** in the question: who it goes to and the full message, or which file.
+- **If we have permission questions,** keep our spoken "yes" and "no" working, and show the exact action in the question.
 - Delete the part marked "Demo only".
 - If our interface **isn't** a web page, tell me in your plan whether to rebuild this look in what we have or switch only the screen to a web page. Explain which is less risky.
 
-## 6. Sound
-
-Optional, and quiet: a soft tick when he wakes, a low hum that fades in while he thinks, and a gentle click when I answer. Use real recordings with a free licence, not beeps made in code. Add a mute setting.
-
 ## 7. Before you say it's done
 
-- [ ] Every state looks right, including error and asleep, in a big window and a small one
+- [ ] Every state we have looks right in a big window and a small one
 - [ ] A very long answer and a one-word answer both fit
 - [ ] The wire reacts to my real voice and to his
-- [ ] No answer to a question counts as "no", and Escape does too
+- [ ] Everything in the table in section 2 still works
+- [ ] If we have permission questions, no answer counts as "no", and Escape does too
 - [ ] It runs smoothly on my computer, which isn't very powerful. When he's idle or asleep, draw about 15 to 20 frames a second, and stop drawing when the window is hidden
 - [ ] It still works with Windows' "reduce animation" setting turned on
 - [ ] Send me a screenshot of each state, and tell me what you couldn't test
