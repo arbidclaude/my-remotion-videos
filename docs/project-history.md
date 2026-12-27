@@ -11,6 +11,7 @@ Read this together with `CLAUDE.md` (how to build and render) and `docs/referenc
 - **Ignore the Drive folder ";simple video references"** (id 1PinhwAY6NXEe94KI-a0vHV-j1wnmThxF, Saad, Dec 14): it holds references for other, simpler videos. Never study or borrow from it for our films.
 - **Quality over speed** (Saad, Dec 18): long renders are fine when they buy real quality (60 fps, real motion blur, lighting passes). Keep that standard.
 - **Messages for other chats** (Saad, Dec 25): tell the other chat to start working right away, never "plan first, wait for my build it". In THIS chat, still send Saad the plan first and wait for approval.
+- **Games and apps built in other chats:** Saad wants a `.md` message the other chat codes from, plus assets such as sounds. Don't write the code here (Dec 27).
 - **No dot-grid backgrounds** (Saad, Dec 12): they look too AI. Applies to every new project. Use plain, textured or photographic backgrounds instead.
 - **Adding tools:** be careful. Check every skill, plugin or package (read its code, test it here) before installing. Prefer official Remotion packages to third-party skills. Avoid duplicate or overlapping skills.
 - **Talking-head rules:** the "unslop" rules (one font, no gradient backgrounds, no filters, no fake tracking) are for edits of real footage of Saad talking, not for faceless motion pieces.
