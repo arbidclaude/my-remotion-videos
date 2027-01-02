@@ -146,3 +146,8 @@ Saad asked for something "spicy, kinetic and really cool looking", a faceless mo
 `docs/motion-rules.md`: one moving key light in the thought cloud, only the active plan card lit, inverse-square
 glows, perceptual scale-ins, softer ribbon under the logo. Checker: the evenly lit cards (19.5-22 s) are fixed;
 remaining SPLIT flags are the thread's lit thoughts (deliberate) and the punch-through flight (4.5-6.5 s).
+
+## Cold Perimeter (Saad's IGI / Call of Duty style browser game, Jan 2, 2027)
+- Built in another chat. We sent `docs/cold-perimeter-message.md` plus a code file (33 tested find/replace changes) and a before/after picture. Those two stay out of this public repo because they contain his game's code and pictures.
+- **How it was tested:** downloaded the artifact, served it locally and stepped it in headless Chromium (`window.CPTEST`, `window.CP`).
+- **Lesson:** he wants the handoff files early. Send a usable version first, then keep polishing.
