@@ -26,6 +26,8 @@ Work in this order: part 1, part 2, part 3, then part 4. Change numbers below re
 | **4:24** I could save with almost no health while being shot at | `canSave()` doesn't check for a fight | Blocked while a guard can see and fight you | 28 |
 | **1:36** "Don't leave him in the open" about a guard up in a tower | The line plays for every kill | Skipped for tower guards | 29 |
 
+Changes 28 and 29 ran without errors, but those two situations weren't played out, so check them.
+
 **Check the difficulty after change 3.** Close guards now fire about twice as often. If Normal feels unfair, lower the guards' accuracy a little within 9 m, and don't undo the fix.
 
 ---
@@ -45,6 +47,8 @@ Until now the gun just dropped off screen while I did things. These use the hand
 | Plant a charge | Carried up, pressed on, then armed with a finger | 2.5 s |
 | Use a med kit | An injector goes into the left forearm | 1.6 s |
 | Cut the power | The left palm pushes the switch | 1.1 s |
+
+The ladder, fence, door, pick-up and med kit were played with the real controls. The climb, hacking, charge and power ones were only checked as poses, so try those in the mission.
 
 They are good first versions. Two things to polish: the fingers should close around the ladder rungs, and the injector is partly hidden behind the arm.
 
